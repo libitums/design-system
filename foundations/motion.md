@@ -97,13 +97,13 @@
 
 | 토큰 | 값 | 용도 |
 |---|---:|---|
-| `motion.scale.pressed` | 0.95 | Round Button, Learning Unit처럼 둥근 아이콘 control의 Pressed |
+| `motion.scale.pressed` | 0.95 | Button, Round Button, Learning Unit, Interactive Card, Option Selector의 Option Item이 눌렸을 때 |
 | `motion.scale.enter` | 0.96 | Dialog처럼 화면 가운데 떠 있는 표면이 나타나기 시작할 때 |
 | `motion.scale.reward` | 0.8 | 성취를 강조하는 요소가 나타나기 시작할 때 |
 
-- **텍스트 라벨이 있는 Button은 크기를 바꾸지 않습니다.** 라벨이 흔들리면 읽기 어렵습니다. Pressed는 배경을 한 단계 어둡게 바꿔 알립니다.
+- **Button은 Surface만 줄이고 hit area와 주변 레이아웃은 그대로 둡니다.** 라벨은 Surface와 함께 줄어들 뿐 따로 움직이지 않습니다.
 - **축소는 요소 전체에 한 번만 적용합니다.** 축소되는 control 안의 아이콘·배지는 함께 줄어들 뿐 따로 축소하지 않습니다.
-- **Loading과 Disabled는 축소하지 않습니다.**
+- **Loading과 Disabled는 축소하지 않습니다.** Option Selector의 Selected·판정된 Option Item도 축소하지 않습니다.
 - **pressed 축소는 `motion.duration.pressed`로 들어가고 같은 시간으로 돌아옵니다.** 손을 뗀 뒤 크기가 더 늦게 돌아오지 않습니다.
 
 ---
@@ -116,7 +116,7 @@
 | 색 | ○ | 배경·테두리·글자·아이콘. `motion.duration.color` |
 | 그림자 | ○ | 상태 색 변화와 같은 시간에 함께 바꿈. 단독 animation 없음 |
 | 크기 | ○ | `motion.scale.*`의 세 경우만. 중심 고정 |
-| 위치 | ○ | 시트 올라옴, Toggle Knob, 화면 전환, Special Unit Pressed의 Face 내려앉음. 같은 층의 이웃 요소를 밀어내지 않음 |
+| 위치 | ○ | 시트 올라옴, Toast 등장, Toggle Knob, 화면 전환, Special Unit Pressed의 Face 내려앉음, Stat Button Count 굴림, Episode Header Fill·Sheen, Skeleton Shimmer. 같은 층의 이웃 요소를 밀어내지 않음 |
 | 너비 | ○ | 진행 바 채움, Page Indicator 알약만. 그 밖의 레이아웃 크기는 즉시 반영 |
 | 회전 | △ | Spinner만. `motion.duration.spinner` · `motion.easing.linear` |
 | Blur 반경 | × | Overlay의 blur는 불투명도로만 나타나고 사라짐 |
@@ -155,26 +155,29 @@
 
 | 컴포넌트 | 대상 | duration | easing | 동작 줄이기 |
 |---|---|---|---|---|
-| [Button](../components/button.md) | 배경·라벨 색, Loading Spinner 회전 | `color` / `pressed`, `spinner` | `easing`, `linear` | 유지. Spinner 회전도 유지 |
+| [Button](../components/button.md) | 색, Pressed `scale.pressed`, Loading Spinner 회전 | `color` / `pressed`, `spinner` | `easing`, `linear` | 축소 대신 Neutral은 Surface 위 `opacity.pressed-shade` 막, 그 밖은 색만. 회전 유지 |
 | [Round Button](../components/round-button.md) | 색, Pressed `scale.pressed`, Loading Spinner 회전 | `pressed`, `spinner` | `easing`, `linear` | 축소 대신 Surface 위 `opacity.pressed-shade` 막. 회전 유지 |
 | [Learning Unit](../components/learning-unit.md) | 색, Pressed `scale.pressed` | `color` / `pressed` | `easing` | 축소 대신 Surface 위 `opacity.pressed-shade` 막 |
 | [Special Unit](../components/special-unit.md) | 색, Pressed Face 이동·Shade 오프셋 | `color` / `pressed` | `easing` | 이동 대신 Face 위 `opacity.pressed-shade` 막 |
-| [Card](../components/card.md) | Pressed 배경 | `pressed` | `easing` | 유지 |
-| [Option Selector](../components/option-selector.md) | 색 | `color` / `pressed` | `easing` | 유지 |
-| [Stat Button](../components/stat-button.md) | 색 | `color` / `pressed` | `easing` | 유지 |
+| [Card](../components/card.md) | Pressed 배경·`scale.pressed` | `pressed` | `easing` | 축소 없이 색만 |
+| [Option Selector](../components/option-selector.md) | 색, Pressed `scale.pressed` | `color` / `pressed` | `easing` | 축소 없이 색만 |
+| [Stat Button](../components/stat-button.md) | 색, 값이 바뀔 때 Count 위치 | `color` / `pressed`, `d6` | `easing`, `enter` | 색 유지. Count는 위치 대신 불투명도 |
 | [Settings Cell](../components/settings-cell.md) | 색 | `color` / `pressed` | `easing` | 유지 |
 | [Text Field](../components/text-field.md) | Field 색 | `color` | `easing` | 유지 |
-| [Chat Bubble](../components/chat-bubble.md) | 전송 상태 색 | `color` | `easing` | 유지 |
+| [Chat Bubble](../components/chat-bubble.md) | 전송 상태 색, Typewriter 글자 | `color` / `reveal` | `easing` / `linear` | 색 유지, Reveal을 Instant로 |
 | [Answer Label](../components/indicator/answer-label.md) | 판정 색 | `color` | `easing` | 유지 |
 | [Toggle](../components/toggle.md) | Knob 위치, Track 색 | `d3` / `color` | `easing` | 위치 즉시, 색 유지 |
-| [Progress Header](../components/header/progress-header.md) | 진행 바 너비, 진행률 숫자 | `progress` | `enter` | 즉시 반영 |
+| [Progress Header](../components/header/progress-header.md) | 진행 바 너비, 진행률 숫자, 나가기 버튼 색 | `progress` / `color` | `enter` / `easing` | 너비 즉시, 색 유지 |
+| [Episode Header](../components/header/episode-header.md) | 등장할 때 Fill 위치, Sheen 위치·불투명도 | `d8` / `d9` | `enter` / `easing` | Fill 즉시 반영, Sheen 생략 |
 | [Page Indicator](../components/indicator/page-indicator.md) | 알약 너비, 색 | `progress` | `enter` | 너비 즉시, 색 유지 |
 | [Tooltip](../components/tooltip.md) | 불투명도 | `d2` | `enter` / `exit` | 유지 |
 | [Fog](../components/fog.md) | 불투명도 | `color` | `easing` | 유지 |
 | [Overlay](../components/overlay.md) | 불투명도 | 함께 쓰는 표면과 같음 / `color` | `enter` / `exit` | 유지 |
 | [Bottom Sheet](../components/bottom-sheet.md) | Sheet 위치, Scrim 불투명도 | `sheet` | `enter` / `exit` | 위치 대신 불투명도 |
 | [Dialog](../components/dialog.md) | Container 불투명도·`scale.enter`, Scrim 불투명도 | `dialog` | `enter` / `exit` | 크기 대신 불투명도만 |
-| [Visual Novel Dialog](../components/visual-novel-dialog.md) | Typewriter 글자, Variant 색 | `reveal` / `color` | `linear` / `easing` | Reveal을 Instant로 |
+| [Visual Novel Dialog](../components/visual-novel-dialog.md) | Typewriter 글자, Variant 색, Header switch 색 | `reveal` / `color` | `linear` / `easing` | Reveal을 Instant로 |
+| [Toast](../components/toast.md) | Top의 위치·불투명도 | `d6` / `d4` | `enter` / `exit` | 위치 대신 불투명도 |
+| [Skeleton](../components/skeleton.md) | Shimmer 위치 | `d9` | `linear` | Shimmer 생략 |
 
 컴포넌트 문서의 값과 이 표가 다르면 컴포넌트 문서를 먼저 고치고 표를 맞춥니다. 새 컴포넌트는 이 표에 행을 추가합니다.
 
@@ -189,10 +192,14 @@
 | 색·불투명도 전환 | 원래 토큰 그대로 유지 |
 | 이동·확대·회전 | 제거하고 불투명도 전환으로 대체. `motion.duration.d2` 100ms · `motion.easing.linear` |
 | Round Button·Learning Unit Pressed | `scale.pressed` 축소를 없애고 Surface 위에 `color.black`을 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. `motion.duration.pressed` · `motion.easing.easing` |
+| Button Pressed | `scale.pressed` 축소를 없애고 Neutral은 Surface 위에 `color.white`를 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. 그 밖의 변형은 색 변화만 |
+| Interactive Card·Option Item Pressed | `scale.pressed` 축소를 없애고 Pressed 색 변화만 유지 |
 | Special Unit Pressed | Face 이동과 Shade 오프셋 변화를 없애고 Face 위에 `color.black`을 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. `motion.duration.pressed` · `motion.easing.easing` |
 | 진행 바·Page Indicator 너비 | 즉시 반영. 색 전환은 유지 |
 | Toggle Knob | 위치 즉시 반영. Track 색 전환은 유지 |
-| Typewriter | Instant로 처리. 글자를 한 번에 표시 |
+| Typewriter(Visual Novel Dialog·Chat Bubble) | Instant로 처리. 글자를 한 번에 표시 |
+| Stat Button Count | 이동 없이 새 값을 불투명도로 표시. `d2` · `linear` |
+| Skeleton Shimmer | 그리지 않음. 멈춘 Bar·Block과 접근성 이름이 기다리는 중임을 알림 |
 | Expressive | `scale.reward`를 없애고 불투명도만 `d2` · `linear` |
 | Spinner(Button·Round Button) | 회전 유지. 진행 중임을 알리는 유일한 수단이므로 멈추지 않음 |
 | 화면 전환 | 플랫폼 기본 reduce motion 전환(crossfade)을 따름 |
@@ -226,7 +233,7 @@
 - 모든 전환이 `motion.*` 토큰을 쓰고 임의의 ms·bezier 값이 없는지 확인
 - Micro 전환이 200ms를 넘지 않는지 확인
 - 나타남과 사라짐의 시간이 같고, 표면과 Scrim이 함께 움직이는지 확인
-- 텍스트 라벨이 있는 Button이 눌릴 때 크기가 변하지 않는지 확인
+- Button이 눌릴 때 Surface만 95%로 줄고 hit area와 주변 레이아웃이 움직이지 않는지 확인
 - 전환 중에도 입력을 받고, 다시 입력하면 현재 값에서 이어가는지 확인
 - Expressive가 한 화면에서 한 번만, 단위 완료·재화 획득에만 쓰였는지 확인
 - Typewriter를 탭으로 건너뛸 수 있고 보조 기술에는 대사 전체가 바로 제공되는지 확인

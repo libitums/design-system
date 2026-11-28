@@ -99,7 +99,6 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 | [Round Button](../components/round-button.md) Brand 아이콘 | `brand.primary` #F46B18 | `gray.100` #F7F8F9 | 2.836:1 | 3:1 | 접근성 이름 |
 | [Page Indicator](../components/indicator/page-indicator.md) Active | `brand.primary` #F46B18 | `background.elevated` #FFF3EA | 2.766:1 | 3:1 | 알약 모양, 줄 전체의 위치 announcement |
 | Page Indicator Inactive | `gray.400` #DCDEE3 | `white` #FFFFFF | 1.346:1 | 3:1 | 줄 전체의 위치 announcement |
-| [Option Selector](../components/option-selector.md) Outlined 테두리 | `gray.400` #DCDEE3 | `white` #FFFFFF | 1.346:1 | 3:1 | 4.5:1 이상의 Label, Selected의 `brand.primary` 테두리와 Indicator |
 | 선택지 사이 `or` 구분 문구 | `gray.400` #DCDEE3 | `white` #FFFFFF | 1.346:1 | 4.5:1 | 선택지마다 독립된 Label·semantics |
 | 어두운 [Fog](../components/fog.md) 위 AI 생성 고지 | `gray.800` #555D6D | `gray.950` #1A1C20 | 2.578:1 | 4.5:1 | 보조 기술에 같은 고지 제공 |
 | [Learning Unit](../components/learning-unit.md) Ring | `gray.400` #DCDEE3 | `white` #FFFFFF | 1.346:1 | 3:1 | Surface 색과 글리프, 상태 state |
@@ -107,7 +106,6 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 | Learning Unit Default 아이콘 | `gray.700` #868B94 | `gray.500` #D1D3D8 | 2.286:1 | 3:1 | 잠금 글리프, disabled state |
 | Learning Unit Available Surface | `brand.reward-disabled-surface` #FFF0E6 | `white` #FFFFFF | 1.114:1 | 3:1 | 단위 제목·진행 문구, 상태 state |
 | Learning Unit Available 아이콘 | `brand.primary` #F46B18 | `brand.reward-disabled-surface` #FFF0E6 | 2.708:1 | 3:1 | 학습 유형은 접근성 이름으로 전달 |
-| Learning Unit Narrative 배지 테두리 | `gray.400` #DCDEE3 | `white` #FFFFFF | 1.346:1 | 3:1 | 17.061:1의 배지 아이콘, 접근성 이름의 `이야기 연결` |
 | [Stat Button](../components/stat-button.md) Streak 아이콘 | `brand.secondary` #FF8D28 | `white` #FFFFFF | 2.310:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
 | Stat Button Trophy 아이콘 | `feedback.warning` #FFC500 | `white` #FFFFFF | 1.586:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
 | Stat Button Gem 아이콘 | `brand.gem` #00C3FF | `white` #FFFFFF | 2.049:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
@@ -118,7 +116,7 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 | Learning Unit Available 동작 줄이기 Pressed 아이콘 | `brand.primary` #F46B18 | `brand.reward-disabled-surface` 위 `black` `opacity.pressed-shade` 합성 #EBDDD4 | 2.267:1 | 3:1 | 위 Available 아이콘 예외의 일시 상태 연장, 학습 유형은 접근성 이름으로 전달 |
 | [Special Unit](../components/special-unit.md) Default Face | `gray.500` #D1D3D8 | `white` #FFFFFF | 1.498:1 | 3:1 | disabled state, 가까운 잠김 이유 문구 |
 | Special Unit Default Shade | `gray.600` #B0B3BA | `white` #FFFFFF | 2.099:1 | 3:1 | 형태 표현, disabled state |
-| Special Unit Default 아이콘 | `white` #FFFFFF | `gray.500` #D1D3D8 | 1.498:1 | 3:1 | 모든 Special Unit에 같은 장식 아이콘, disabled state |
+| Special Unit Default 아이콘 | `white` #FFFFFF | `gray.500` #D1D3D8 | 1.498:1 | 3:1 | Status를 나르지 않는 장식 아이콘, disabled state |
 | Special Unit Checking Face | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 일시 상태, disabled·busy state |
 | Special Unit Checking 아이콘 | `gray.400` #DCDEE3 | `gray.300` #EEEFF1 | 1.170:1 | 3:1 | 자리만 표시하는 장식, disabled·busy state |
 | Special Unit Active Halo | `brand.reward-disabled-surface` #FFF0E6 | `white` #FFFFFF | 1.114:1 | 3:1 | current state, Start 말풍선 |
@@ -142,7 +140,7 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 
 ### Special Unit 상태 색 예외
 
-[Special Unit](../components/special-unit.md)에 한해 Default·Clear 상태를 글리프 없이 Face 색으로만 보이는 것을 승인된 예외로 사용합니다. 모든 Special Unit이 같은 별 아이콘을 쓰고 모서리 배지를 두지 않기 때문입니다.
+[Special Unit](../components/special-unit.md)에 한해 Default·Clear 상태를 글리프 없이 Face 색으로만 보이는 것을 승인된 예외로 사용합니다. Icon이 Status에 따라 바뀌지 않고 모서리 배지를 두지 않기 때문입니다.
 
 - 상태는 보조 기술 state로 반드시 전달합니다. Default는 disabled, Checking은 disabled와 busy, Active는 current, Clear는 completed입니다.
 - Available(`brand.primary` #F46B18)과 Clear(`feedback.correct` #35A66F)는 밝기가 비슷해 색각 이상 사용자가 화면만으로 구분하기 어렵습니다. 이 한계를 알고 쓰는 예외이며, Active는 Halo와 Start 말풍선으로 구분합니다.

@@ -6,6 +6,24 @@
 
 ## [Unreleased]
 
+### Added
+
+- 문서만: 컴포넌트 스펙 [Episode Header](./components/header/episode-header.md), [Tag](./components/tag.md), [Toast](./components/toast.md), [Skeleton](./components/skeleton.md)을 추가했습니다. package 산출물 변경 없음.
+
+### Changed
+
+- 문서만: 제품 구현에 맞춰 컴포넌트 스펙을 개정했습니다. package 산출물 변경 없음.
+  - Button·Interactive Card·Option Selector의 Pressed에 `motion.scale.pressed` 축소를 더했습니다. Button Neutral은 Default 배경이 `gray.900`이고 동작 줄이기에서 `white` `opacity.pressed-shade` 막으로 눌림을 알립니다. [Motion](./foundations/motion.md)의 Scale·컴포넌트 매핑·Reduced motion을 함께 맞췄습니다.
+  - Bottom Navigator의 Bar·Cell 치수와 배경을 바꾸고 Action 항목, 5개 배치, Label Badge를 추가했습니다.
+  - Bottom Sheet에 Non-dismissible과 Content slot을, Dialog에 Media slot과 Action 상태를 추가했습니다. 두 표면의 Action은 첫 번째 Brand, 나머지 Subtle이며 Dialog 배경은 `white`, Action은 XL입니다.
+  - Card에 Surface(Default / Secondary)와 Elevation(Raised / Flat / Stage) 옵션을 추가했습니다.
+  - Option Selector에 Outlined-subtle, Feedback(Correct / Incorrect), 보조 줄(Romanization · Meaning)을 추가하고 Outlined의 테두리·Selected 색을 바꿨습니다.
+  - Visual Novel Dialog에 Aside, Romanization, Translation, Header switch를, Chat Bubble에 Supplement(Translation / Annotation)와 Reveal을 추가했습니다.
+  - Learning Unit에 Checking을 추가하고 Narrative 배지를 Ring이 끊긴 자리의 아이콘으로 바꿨습니다. Special Unit의 기본 아이콘을 `12-misc/five-pointed-star`로 바꾸고 Icon 옵션을 추가했습니다.
+  - Stat Button의 Count를 `typography.label.m`, 높이를 40px로 바꾸고 Surface·Height·Density·Interaction 옵션과 값 변화 전환을 추가했습니다.
+  - Back Header·Progress Header의 48 × 48 control 배치, Text Field·Compact Numeric Input의 Focused 테두리(`brand.strong`), Round Button의 Overlay Disabled·Disabled + Loading을 바꿨습니다.
+  - [Accessibility](./foundations/accessibility.md) 시각 예외 표에서 더는 쓰이지 않는 Option Selector Outlined 테두리와 Learning Unit Narrative 배지 테두리 행을 뺐습니다.
+
 ## [0.5.0] - 2026-10-19
 
 ### Added

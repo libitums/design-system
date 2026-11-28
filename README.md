@@ -63,8 +63,11 @@ CONSUMING.md   Frontend package 설치·사용·upgrade 가이드
 | `learning-unit.md` | 학습 단위 하나를 원형으로 보여주고 진행 상태를 알리는 control |
 | `special-unit.md` | 레슨이 아닌 학습 단위 하나를 둥근 사각 블록으로 보여주고 진행 상태를 알리는 control |
 | `stat-button.md` | 학습 지표를 아이콘과 수로 요약하고 상세를 여는 버튼 |
+| `tag.md` | 짧은 라벨을 알약 모양으로 붙이는 읽기 전용 표시 |
+| `toast.md` | 화면 위에 잠깐 떠서 결과나 새 소식을 알리는 표면 |
+| `skeleton.md` | 값을 받기 전 자리를 잡아 두는 표시 |
 | `settings-cell.md` | 설정 하나를 한 줄로 보여주고 바꾸거나 이동하는 행 |
-| `header/` | progress-header · back-header |
+| `header/` | progress-header · back-header · episode-header |
 | `indicator/` | page · status · step · answer-label |
 
 ## Assets
@@ -251,4 +254,3 @@ Package exports는 다음 경로를 제공합니다.
 ## 아직 없는 것
 
 - **다크 모드** — `color.json`은 라이트 모드 단일 값입니다.
-- **컴포넌트** — Toast.

@@ -26,14 +26,14 @@ test("Brand Button 스펙은 새 accent 토큰 없이 primary·primary-pressed�
   assert.doesNotMatch(button, /background\.accent/);
   assert.match(
     button,
-    /\|\s*Default\s*\|\s*`brand\.primary`\s+#F46B18\s*\|\s*`white`\s+#FFFFFF\s*\|\s*—\s*\|/,
+    /\|\s*Default\s*\|\s*100%\s*\|\s*`brand\.primary`\s+#F46B18\s*\|\s*`white`\s+#FFFFFF\s*\|\s*—\s*\|/,
   );
   assert.match(
     button,
-    /\|\s*Pressed\s*\|\s*`brand\.primary-pressed`\s+#B94208\s*\|\s*`white`\s+#FFFFFF\s*\|\s*—\s*\|/,
+    /\|\s*Pressed\s*\|\s*95%\s*\|\s*`brand\.primary-pressed`\s+#B94208\s*\|\s*`white`\s+#FFFFFF\s*\|\s*—\s*\|/,
   );
   assert.match(
     button,
-    /\|\s*Loading\s*\|\s*`brand\.primary`\s+#F46B18\s*\|\s*숨김\s*\|\s*`white`\s+#FFFFFF\s*\|/,
+    /\|\s*Loading\s*\|\s*100%\s*\|\s*`brand\.primary`\s+#F46B18\s*\|\s*숨김\s*\|\s*`white`\s+#FFFFFF\s*\|/,
   );
 });

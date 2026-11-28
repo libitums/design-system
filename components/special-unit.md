@@ -18,11 +18,14 @@ Special Unit은 Halo, Face, Icon만 포함합니다. 제목, 보조 라벨 「SP
 | 옵션 | 값 | 용도 |
 |---|---|---|
 | Status | Default / Checking / Available / Active / Clear | 지금 시작할 수 있는지와 진행 정도 |
+| Icon | Star / Custom | 기본 별을 쓸지, 단위의 이야기를 나타내는 아이콘으로 바꿀지 |
 
 ### 조합 규칙
 
 - Status는 한 번에 하나만 가집니다. 여러 상태를 겹쳐 표현하지 않습니다.
-- Icon은 모든 Special Unit과 모든 Status에서 `4-nature/star` 하나만 씁니다. 단위 종류별 아이콘, 최종 테스트 전용 아이콘, 잠금·tick 같은 상태 글리프를 두지 않습니다. 한 단위 안에 메신저와 비주얼 노벨이 섞일 수 있어 종류별 아이콘은 틀린 정보가 되기 때문입니다.
+- Icon의 기본값은 Star이며 오각 별 `12-misc/five-pointed-star`를 씁니다. Custom은 단위가 다루는 이야기의 소재를 나타내는 아이콘 하나로 별을 바꿉니다.
+- 한 Special Unit은 모든 Status에서 같은 Icon을 씁니다. Status에 따라 Icon을 바꾸지 않고, 잠금·tick 같은 상태 글리프를 두지 않습니다. 색만 Status를 따릅니다.
+- 메신저·전화·비주얼 노벨 같은 단위 종류를 Icon으로 나누지 않습니다. 한 단위 안에 메신저와 비주얼 노벨이 섞일 수 있어 종류별 아이콘은 틀린 정보가 되기 때문입니다.
 - 모서리 배지를 두지 않습니다. Narrative 배지, 자물쇠 배지, tick 배지 모두 Special Unit에 얹지 않습니다.
 - 한 학습 목록에서는 모든 Special Unit이 같은 크기를 사용합니다.
 
@@ -37,8 +40,8 @@ Special Unit은 Halo, Face, Icon만 포함합니다. 제목, 보조 라벨 「SP
 | Face 모서리 | 32px | 현재 대응 토큰 없음 |
 | Halo ↔ Face 간격 | 10px | 현재 대응 토큰 없음 |
 | Icon 크기 | 46 × 46px | 현재 대응 토큰 없음 |
-| Icon 에셋 | `4-nature/star`, `padding` 변형 | `icon.$extensions.com.libitum.iconography.variants.padding` |
-| Icon 채움·선 | 모두 Status의 Icon 색 | — |
+| Icon 에셋 | 기본 `12-misc/five-pointed-star`, `padding` 변형. Custom도 `padding` 변형 | `icon.$extensions.com.libitum.iconography.variants.padding` |
+| Icon 채움·선 | Star와 Custom 모두 Status의 Icon 색 한 가지 | — |
 | 테두리 | 없음 | — |
 | hit area | 전체 크기 124 × 124px | `spacing.48` 이상 |
 
@@ -208,7 +211,7 @@ Special Unit은 Default와 Clear에서 글리프 없이 Face 색만으로 상태
 ### 일반
 
 - **접근성 이름은 보조 라벨과 단위의 제목입니다.** 보조 라벨, 제목 순서로 두고 상태는 state로 덧붙습니다. 화면에 보이는 텍스트를 그대로 씁니다. 읽히는 예: `special, A Call from Minseo, current`
-- **별 아이콘은 접근성 트리에서 숨깁니다.** 모든 Special Unit에 같은 아이콘이므로 전달할 정보가 없습니다.
+- **Icon은 접근성 트리에서 숨깁니다.** Star는 여러 Special Unit이 함께 쓰는 아이콘이라 전달할 정보가 없고, Custom이 나타내는 이야기의 소재는 제목이 전달합니다.
 - **Special Unit 전체가 하나의 control입니다.** Halo·Face·Icon을 별도 node로 노출하지 않습니다.
 - **최소 hit area는 48 × 48입니다.** 전체 크기 124px가 기준을 넘으며 이웃 단위와 hit area가 겹치지 않게 배치합니다 — [Accessibility](../foundations/accessibility.md) 참고.
 - **Pressed 이동 중에도 hit area는 그대로입니다.** Face가 내려앉아도 누를 수 있는 영역은 전체 크기 124 × 124px로 고정합니다.
@@ -222,7 +225,7 @@ Special Unit은 Default와 Clear에서 글리프 없이 Face 색만으로 상태
 Special Unit은 레슨이 아닌 단위 하나의 표시와 실행만 소유하고, 학습 목록의 요구는 다음 규칙으로 확장합니다.
 
 1. **Special Unit의 글리프 생략 규칙을 Learning Unit에 쓰지 않습니다.** 레슨은 [Learning Unit](./learning-unit.md)의 원형·잠금 글리프·tick 글리프를 그대로 씁니다. 색만으로 상태를 보이는 예외는 Special Unit에 한정됩니다.
-2. **단위 종류를 아이콘으로 나누지 않습니다.** 메신저·전화·비주얼 노벨·문화·최종 테스트를 구분해야 하면 상위 목록의 제목으로 알립니다. 아이콘을 바꾸거나 배지를 얹지 않습니다.
+2. **단위 종류를 아이콘으로 나누지 않습니다.** 메신저·전화·비주얼 노벨·문화·최종 테스트를 구분해야 하면 상위 목록의 제목으로 알립니다. 단위 종류에 따라 Icon을 바꾸거나 배지를 얹지 않습니다. Custom Icon은 종류가 아니라 그 단위가 다루는 이야기의 소재를 나타낼 때만 씁니다.
 3. **제목·보조 라벨·Start 말풍선·연결선은 상위 학습 목록이 조합합니다.** Special Unit에 slot을 추가하지 않습니다.
 4. **새 Status는 Face·Shade·Icon 색과 보조 기술 state를 함께 정합니다.** 대비를 계산해 대비 표에 넣고, 미달이면 시각 예외로 기록합니다.
 5. **Shade를 다른 컴포넌트에도 쓰게 되면 토큰으로 옮깁니다.** 그때 오프셋·blur를 `elevation.shadow.s1~s3`와 구별되는 이름으로 정의하고 색은 Status별 색 토큰을 그대로 씁니다.
@@ -233,6 +236,7 @@ Special Unit은 레슨이 아닌 단위 하나의 표시와 실행만 소유하�
 
 - **레슨이 아닌 단위에만 씁니다.** 메신저·전화·비주얼 노벨·문화·최종 테스트 단위는 Special Unit, 레슨은 Learning Unit을 씁니다.
 - **한 화면에서 Active는 하나만 둡니다.** Learning Unit과 Special Unit을 통틀어 이어서 할 단위가 분명해야 합니다.
+- **Custom Icon은 한 가지 색으로 읽히는 아이콘을 씁니다.** Icon은 Status의 Icon 색 하나로 칠하므로, 색 구분에 기대는 그림은 쓰지 않습니다. 소재를 나타낼 아이콘이 마땅치 않으면 Star를 그대로 둡니다.
 - **Start 말풍선은 Active에만 띄웁니다.** 다른 Status에 말풍선을 붙이지 않습니다.
 - **Checking을 오래 두지 않습니다.** 상태를 알 수 있게 되면 바로 해당 Status로 바꿉니다.
 - **Clear를 되돌리지 않습니다.** 다시 들어가도 Clear를 유지합니다.

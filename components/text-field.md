@@ -74,6 +74,7 @@ Label row와 Supporting row는 선택이지만 사용하면 Text Field의 한 �
 | Qualifier·Prefix·Suffix 폰트 | Pretendard Variable Medium 500, 14px / 20px / 0px | `typography.body.m` |
 | Label | `fg.neutral` #1A1C20 | `color.fg.neutral` |
 | Qualifier | `fg.neutral-muted` #555D6D | `color.fg.neutral-muted` |
+| Prefix·Suffix | `fg.neutral` #1A1C20 | `color.fg.neutral` |
 | 보조 Icon 크기 | 20 × 20px, `padding` 에셋 | `icon.size.sm`, `icon.$extensions.com.libitum.iconography.variants.padding` |
 | 보조 Icon 기본색 | `fg.neutral-subtle` #868B94 | `color.fg.neutral-subtle` |
 | 모서리 | 16px | `radius.lg` |
@@ -95,9 +96,12 @@ Trailing Action은 Field 안에서 input과 분리된 interactive element입니�
 | hit area | 최소 48 × 48px | `spacing.48` |
 | Default Icon | `fg.neutral-subtle` #868B94 | `color.fg.neutral-subtle` |
 | Pressed Icon | `fg.neutral` #1A1C20 | `color.fg.neutral` |
+| Error Icon | `feedback.incorrect-text` #A62E34 | `color.feedback.incorrect-text` |
 | Disabled Icon | `fg.disabled` #DCDEE3 | `color.fg.disabled` |
 | 배경·테두리·그림자 | 없음 | — |
 | Focus ring 형태 | 48 × 48px 원형 hit area의 바깥 윤곽 | `radius.full` |
+
+Error에서도 Pressed Icon은 `fg.neutral`을 사용합니다. Disabled에서는 Pressed 표현 없이 Disabled Icon을 유지합니다.
 
 Trailing Action은 자체 keyboard focus를 받으며 input 다음 순서에 둡니다. Action이 focus를 받으면 48 × 48 hit area에 공통 focus ring을 표시하고 Field는 `Focused` 테두리를 유지합니다. Field가 ring을 자르지 않도록 clipping을 사용하지 않습니다.
 
@@ -120,12 +124,20 @@ Figma의 Default는 `Empty + Unfocused + None + Enabled`, Filled는 `Filled + Un
 |---|---|---|---|---|
 | Empty | `white` #FFFFFF | Placeholder `fg.neutral-muted` #555D6D | `border.default` #848184 | — |
 | Filled | `white` #FFFFFF | Value `fg.neutral` #1A1C20 | `gray.900` #2A3038 | — |
-| Focused | `white` #FFFFFF | Placeholder `fg.neutral-muted` #555D6D 또는 Value `fg.neutral` #1A1C20 | `brand.primary` #F46B18 | — |
+| Focused | `white` #FFFFFF | Placeholder `fg.neutral-muted` #555D6D 또는 Value `fg.neutral` #1A1C20 | `brand.strong` #B94208 | — |
 | Error | `feedback.incorrect-surface` #FFF0F1 | Value `feedback.incorrect-text` #A62E34 | `feedback.incorrect` #DF4D54 | `feedback.incorrect-text` #A62E34 |
 | ReadOnly | `gray.100` #F7F8F9 | Value `fg.neutral` #1A1C20 | `border.default` #848184 | Helper가 있으면 유지 |
 | Disabled | `gray.50` #F9F9FA | Value 또는 Placeholder `fg.disabled` #DCDEE3 | `border.disabled` #B7B4B8 | — |
 
-시각 상태 우선순위는 Disabled → ReadOnly → Error → Focused → Content 순서입니다. Error가 focus를 받으면 Error의 배경·Value·테두리·문구를 유지하고 공통 focus ring을 더합니다. Empty와 Filled도 Focused와 조합할 수 있습니다. Prefix·Suffix는 각 상태의 Value 색을 따릅니다. 상호작용하지 않는 Icon은 기본 `fg.neutral-subtle`, Error에서 `feedback.incorrect-text`, Disabled에서 `fg.disabled`를 사용합니다.
+시각 상태 우선순위는 Disabled → ReadOnly → Error → Focused → Content 순서입니다. Error가 focus를 받으면 Error의 배경·Value·테두리·문구를 유지하고 공통 focus ring을 더합니다. Empty와 Filled도 Focused와 조합할 수 있습니다. 상호작용하지 않는 Icon은 기본 `fg.neutral-subtle`, Error에서 `feedback.incorrect-text`, Disabled에서 `fg.disabled`를 사용합니다.
+
+Prefix·Suffix는 값이 비어 있어도 Placeholder 색으로 흐려지지 않습니다. 입력과 무관하게 항상 보이는 고정 정보이기 때문입니다.
+
+| 상태 | Prefix·Suffix |
+|---|---|
+| Empty · Filled · Focused · ReadOnly | `fg.neutral` #1A1C20 |
+| Error | `feedback.incorrect-text` #A62E34 |
+| Disabled | `fg.disabled` #DCDEE3 |
 
 Placeholder는 입력 형식의 짧은 예시로만 씁니다. `예: 김말랑`처럼 실제 값과 구분하고 현재 값으로 제출하거나 보조 기술의 value로 알리지 않습니다.
 
@@ -143,7 +155,7 @@ Focused의 브랜드 테두리와 별개로 keyboard focus가 보일 때 focusab
 
 - 탭·클릭으로 Field를 눌러 편집할 때는 ring 없이 브랜드 테두리만 표시합니다. ring은 keyboard로 focus를 옮겼을 때만 더합니다.
 - 플랫폼별 적용은 [Accessibility의 Focus indicator](../foundations/accessibility.md#focus-indicator)를 따릅니다.
-- `brand.primary` 테두리와 `white` 배경의 대비는 3.016:1로 control 경계 기준 3:1을 충족합니다.
+- `brand.strong` 테두리와 `white` 배경의 대비는 5.461:1로 control 경계 기준 3:1을 충족합니다.
 - Error가 keyboard focus를 받아도 Error 시각 상태를 유지하고 ring을 더합니다.
 - Disabled는 focus 순서에서 제외하고 ring을 표시하지 않습니다.
 
@@ -156,6 +168,8 @@ Focused의 브랜드 테두리와 별개로 keyboard focus가 보일 때 focusab
 | 값을 모두 지움 | Empty 상태로 전환하고 Placeholder가 있으면 표시 |
 | Focus가 들어옴 | Content 상태를 유지하고 Focused 시각 상태를 결합 |
 | Focus가 나감 | 제품 흐름이 정한 시점이면 값을 검증하고, 실패 시 Error를 표시 |
+| keyboard의 확인 키 | 현재 Value를 확정으로 전달. 제품 흐름이 다음 Field로 이동하거나 제출하는 데 사용 |
+| Input purpose가 Search | 확인 키를 검색 동작으로 표시 |
 | 제출 | 값을 검증하고 실패 시 Error를 표시한 뒤 해당 Field로 이동할 수 있게 함 |
 | ReadOnly | Value 선택·복사를 허용하되 편집과 값 지우기 Action을 허용하지 않음 |
 | Disabled | 입력·선택·focus를 허용하지 않음 |
