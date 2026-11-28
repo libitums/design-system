@@ -71,6 +71,7 @@ Bar (`background.primary` 배경, 상단 모서리 24, 그림자 없음)
 - 한 번에 **하나의 셀만 Active**입니다. Disabled 셀은 Active가 될 수 없습니다.
 - Active는 현재 위치를 나타내는 상태이고, Pressed는 누르는 순간의 피드백입니다. 이미 Active인 셀을 누르면 Active Pressed가 됩니다.
 - Active는 색과 알약 배경을 함께 써서 색만으로 선택을 알리지 않습니다.
+- Active 알약과 Action의 `brand.primary` #F46B18는 Bar 배경 `background.primary` #FFFDFC와 2.974:1로 그래픽 기준 3:1에 미달하는 임시 예외입니다. 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 - Default Pressed는 배경 없이 아이콘 색만 바뀝니다.
 
 ### Action

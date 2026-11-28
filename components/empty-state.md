@@ -111,8 +111,10 @@ Empty State가 나타나고 사라질 때 전환은 두지 않습니다.
 | Description `fg.neutral-muted` ↔ `white` | 6.619:1 | 텍스트 4.5:1 충족 |
 | Description `fg.neutral-muted` ↔ `background.primary` | 6.527:1 | 텍스트 4.5:1 충족 |
 | Mark Icon `fg.neutral-subtle` ↔ Mark `gray.100` | 3.220:1 | 그래픽 3:1 충족 |
-| Mark `gray.100` ↔ `white` | 1.063:1 | 그래픽 3:1 미달 |
-| Mark `gray.100` ↔ `background.primary` | 1.049:1 | 그래픽 3:1 미달 |
+| Mark `gray.100` ↔ `white` | 1.063:1 | 임시 예외 |
+| Mark `gray.100` ↔ `background.primary` | 1.049:1 | 임시 예외 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Mark의 원은 Icon을 받치는 장식 면이며 그 경계로 정보를 전달하지 않습니다.
 

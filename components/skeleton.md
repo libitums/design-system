@@ -107,7 +107,7 @@ Skeleton은 누를 수 없으므로 Pressed·Focused·Disabled를 정의하지 �
 | Inverse Bar ↔ `brand.primary` 표면 | 1.636:1 |
 | Inverse Bar ↔ `gray.900` 표면 | 3.995:1 |
 
-Inverse는 `white`를 `opacity.45`로 표면과 합성한 최종 색으로 계산했습니다. Skeleton은 내용의 자리만 표시하고 그 자체로 정보를 전달하지 않습니다. 대비가 3:1에 미달하는 조합에서는 기다리는 중이라는 사실을 Skeleton의 모양에 맡기지 않고 접근성 이름과 가까운 문구로 전달합니다.
+Inverse는 `white`를 `opacity.45`로 표면과 합성한 최종 색으로 계산했습니다. Skeleton은 내용의 자리만 표시하고 그 자체로 정보를 전달하지 않습니다. 대비가 3:1에 미달하는 조합에서는 기다리는 중이라는 사실을 Skeleton의 모양에 맡기지 않고 접근성 이름과 가까운 문구로 전달합니다. Neutral Bar·Block과 `white` 표면의 조합은 임시 예외이며 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 ## 접근성
 

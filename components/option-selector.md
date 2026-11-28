@@ -191,7 +191,7 @@ Outlined와 Outlined-subtle에서 Feedback이 Correct나 Incorrect인 Option Ite
 | Filled Selected Label·테두리 | 5.657:1 |
 | Outlined·Outlined-subtle Default Label | 17.061:1 |
 | Outlined Default 테두리 ↔ `white` 표면 | 18.737:1 |
-| Outlined-subtle Default 테두리 ↔ `white` 표면 | 1.151:1 (미달) |
+| Outlined-subtle Default 테두리 ↔ `white` 표면 | 1.151:1 (임시 예외) |
 | Outlined·Outlined-subtle Pressed Label | 16.045:1 |
 | Outlined·Outlined-subtle Selected Label·Indicator·보조 줄 | 5.008:1 |
 | Outlined·Outlined-subtle Selected 테두리 ↔ `white` 표면 | 5.461:1 |
@@ -204,6 +204,8 @@ Outlined와 Outlined-subtle에서 Feedback이 Correct나 Incorrect인 Option Ite
 | Incorrect Label·Indicator·보조 줄 | 6.201:1 |
 | Incorrect 테두리 ↔ `white` 표면 | 3.942:1 |
 | Incorrect 테두리 ↔ 배경 | 3.564:1 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Label은 모든 Size에서 18.67px 미만이므로 일반 텍스트 기준 4.5:1을 적용하고, 테두리는 control 경계 기준 3:1을 적용합니다. Outlined-subtle의 `gray.300` 테두리는 3:1에 미달하지만, Option Item은 4.5:1 이상의 Label과 hit area 전체로 식별합니다. Correct의 `feedback.correct` 테두리는 Option Item의 경계가 되는 `white` 표면과 3:1을 충족하고, 안쪽 `feedback.correct-surface`와는 2.955:1이므로 판정은 테두리 색이 아니라 Indicator와 판정 state로 알립니다. Filled Selected에 Pressed 배경 `gray.900`을 쓰면 Label 대비가 4.412:1로 떨어지므로 Selected는 Pressed 배경을 적용하지 않습니다. Disabled는 수치 대비 예외이며 선택할 수 없는 이유를 가까운 문구로 안내합니다.
 

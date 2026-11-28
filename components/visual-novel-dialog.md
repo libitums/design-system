@@ -197,11 +197,11 @@ Header switch가 있으면 Speaker row의 높이가 hit area만큼 커지므로 
 | Header switch On Label | 8.127:1 |
 | Header switch Off Knob ↔ 패널 | 8.127:1 |
 | Header switch Off Knob ↔ Track | 3.153:1 |
-| Header switch Off Track ↔ 패널 | 2.578:1 |
+| Header switch Off Track ↔ 패널 | 2.578:1 (임시 예외) |
 | Header switch On Track ↔ 패널 | 5.657:1 |
 | Header switch On Knob ↔ Track | 3.016:1 |
 
-Line·Aside·Romanization·Translation·Header switch Label은 일반 텍스트이므로 4.5:1, Thought의 테두리와 Continue indicator는 control 경계가 아닌 의미 있는 그래픽이므로 3:1을 적용합니다. Header switch의 Off Track은 패널과 2.578:1로 3:1에 미달하므로, Header switch는 Knob과 Label로 식별하고 켜짐·꺼짐은 Knob의 위치와 보조 기술의 state로 전달합니다. 서술을 흐리게 보이려고 `gray.800` #555D6D를 쓰면 같은 배경에서 2.578:1로 기준에 미달하므로 사용하지 않습니다.
+Line·Aside·Romanization·Translation·Header switch Label은 일반 텍스트이므로 4.5:1, Thought의 테두리와 Continue indicator는 control 경계가 아닌 의미 있는 그래픽이므로 3:1을 적용합니다. Header switch의 Off Track은 패널과 2.578:1로 3:1에 미달하므로, Header switch는 Knob과 Label로 식별하고 켜짐·꺼짐은 Knob의 위치와 보조 기술의 state로 전달합니다. 서술을 흐리게 보이려고 `gray.800` #555D6D를 쓰면 같은 배경에서 2.578:1로 기준에 미달하므로 사용하지 않습니다. Off Track의 조합은 임시 예외이며 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 ### Continue indicator
 

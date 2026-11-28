@@ -103,16 +103,18 @@ Current 칸이 정해진 시간 동안 차오르고, 다 차면 다음 칸으로
 | 조합 | 대비 | 그래픽 기준 3:1 |
 |---|---:|---|
 | Neutral Completed `brand.primary` ↔ `white` | 3.016:1 | 충족 |
-| Neutral Completed `brand.primary` ↔ `background.primary` | 2.974:1 | 미달 |
-| Neutral Current `brand.secondary` ↔ `white` | 2.310:1 | 미달 |
-| Neutral Current `brand.secondary` ↔ `background.primary` | 2.277:1 | 미달 |
-| Neutral Upcoming `gray.300` ↔ `white` | 1.151:1 | 미달 |
-| Neutral Upcoming `gray.300` ↔ `background.primary` | 1.135:1 | 미달 |
-| Neutral Completed `brand.primary` ↔ Upcoming `gray.300` | 2.621:1 | 미달 |
-| Neutral Current `brand.secondary` ↔ Upcoming `gray.300` | 2.007:1 | 미달 |
+| Neutral Completed `brand.primary` ↔ `background.primary` | 2.974:1 | 임시 예외 |
+| Neutral Current `brand.secondary` ↔ `white` | 2.310:1 | 임시 예외 |
+| Neutral Current `brand.secondary` ↔ `background.primary` | 2.277:1 | 임시 예외 |
+| Neutral Upcoming `gray.300` ↔ `white` | 1.151:1 | 임시 예외 |
+| Neutral Upcoming `gray.300` ↔ `background.primary` | 1.135:1 | 임시 예외 |
+| Neutral Completed `brand.primary` ↔ Upcoming `gray.300` | 2.621:1 | 임시 예외 |
+| Neutral Current `brand.secondary` ↔ Upcoming `gray.300` | 2.007:1 | 임시 예외 |
 | Inverse Completed `white` ↔ `gray.950` | 17.061:1 | 충족 |
 | Inverse Upcoming ↔ `gray.950` | 4.436:1 | 충족 |
 | Inverse Completed `white` ↔ Upcoming | 3.846:1 | 충족 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Inverse의 Upcoming은 `white`를 `opacity.45`로 `gray.950`과 합성한 최종 색 #818284로 계산했습니다. 대비가 3:1에 미달하는 조합에서는 진행을 칸의 색에만 맡기지 않고, 줄 전체의 접근성 이름과 가까운 진행 문구로 함께 전달합니다.
 

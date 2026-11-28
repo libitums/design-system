@@ -73,12 +73,14 @@ Off와 On 모두 누르는 동안 색을 유지한 채 중심점을 고정하고
 | 조합 | 대비 |
 |---|---:|
 | Off Label ↔ 배경 | 16.045:1 |
-| Off 배경 ↔ `white` 표면 | 1.063:1 (미달) |
+| Off 배경 ↔ `white` 표면 | 1.063:1 (임시 예외) |
 | On Label·Check icon ↔ 배경 | 5.008:1 |
 | On 테두리 ↔ `white` 표면 | 5.461:1 |
 | On 테두리 ↔ 배경 | 5.008:1 |
 | 동작 줄이기 Pressed, Off Label ↔ 합성 배경 #E3E4E5 | 13.401:1 |
-| 동작 줄이기 Pressed, On Label·Check icon ↔ 합성 배경 #EBE0D7 | 4.206:1 (미달) |
+| 동작 줄이기 Pressed, On Label·Check icon ↔ 합성 배경 #EBE0D7 | 4.206:1 (임시 예외) |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Label은 18.67px 미만이므로 일반 텍스트 기준 4.5:1을, 테두리와 Check icon은 control 경계·그래픽 기준 3:1을 적용합니다. Off의 `gray.100` 배경은 `white` 표면과 3:1에 미달하므로 Off는 4.5:1 이상의 Label과 hit area 전체로 식별합니다. 동작 줄이기의 Pressed 막 위 On Label은 `motion.duration.pressed` 150ms 동안만 4.206:1이 되며, 식별은 On(5.008:1)에서 끝납니다. Disabled는 수치 대비의 예외입니다.
 

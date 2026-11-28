@@ -127,15 +127,17 @@ Idle과 Listening의 Button은 누르는 동안 중심점을 고정한 채 95%(`
 |---|---:|
 | Idle·Listening Icon ↔ Button | 3.016:1 |
 | Idle·Listening Button ↔ `white` 표면 | 3.016:1 |
-| Checking Icon ↔ Button | 2.310:1 (미달) |
-| Checking Button ↔ `white` 표면 | 2.310:1 (미달) |
+| Checking Icon ↔ Button | 2.310:1 (임시 예외) |
+| Checking Button ↔ `white` 표면 | 2.310:1 (임시 예외) |
 | Disabled Icon ↔ Button | 2.975:1 |
 | Disabled Button ↔ `white` 표면 | 1.151:1 |
 | Ring Arc ↔ `white` 표면 | 3.016:1 |
-| Ring Arc ↔ Track | 2.766:1 (미달) |
+| Ring Arc ↔ Track | 2.766:1 (임시 예외) |
 | Level bars ↔ `white` 표면 | 3.016:1 |
 | Status ↔ `white` 표면 | 17.061:1 |
 | Hint ↔ `white` 표면 | 6.619:1 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Icon·Button·Ring·Level bars는 그래픽 기준 3:1을, Status와 Hint는 일반 텍스트 기준 4.5:1을 적용합니다. Checking은 Icon과 Button 모두 3:1에 미달하므로 단계는 색이 아니라 Status 문구와 busy state로 알립니다. Ring의 Arc는 Track과 2.766:1이므로 남은 시간은 Arc의 길이와 `white` 표면 사이의 대비로 읽히며, Track은 전체 길이를 보여주는 장식입니다. Disabled는 수치 대비의 예외입니다.
 
