@@ -97,6 +97,8 @@ Pressed의 95%는 `motion.scale.pressed`이며 중심점을 고정한 채 `motio
 
 ### Spinner
 
+Loading의 Spinner는 [Spinner](./spinner.md)의 S입니다. 단독으로 쓰는 Spinner의 Size와 Tone은 그 문서를 따릅니다.
+
 | 항목 | 값 | 토큰 |
 |---|---|---|
 | 크기 | 12 × 12px | 현재 대응 토큰 없음 |
