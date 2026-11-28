@@ -18,6 +18,8 @@ Round Button
 | Brand | 브랜드 강조가 필요한 아이콘 액션 | 브랜드색 아이콘 |
 | Overlay | 어두운 장면·이미지 위의 아이콘 액션 | 배경 없음, 흰 아이콘 |
 
+변형을 정하지 않으면 Neutral, 사이즈를 정하지 않으면 M입니다.
+
 ## 공통 스펙
 
 | 항목 | 값 | 토큰 |
@@ -67,12 +69,27 @@ Brand 아이콘은 `gray.100` 배경과 2.836:1로 그래픽 기준 3:1에 미�
 |---|---|---|---|
 | Default | 100% | 없음 | 아이콘 `white` #FFFFFF |
 | Pressed | 95% | `white` #FFFFFF, `opacity.pressed-overlay` 16% | 아이콘 `white` #FFFFFF |
-| Disabled | 100% | 없음 | 아이콘 `white` #FFFFFF, `opacity.disabled` 35% |
+| Disabled | 100% | 없음 | 아이콘 `gray.500` #D1D3D8, `opacity.disabled` 35% |
 | Loading | 100% | 없음 | Spinner `white` #FFFFFF |
 
 - `gray.950` #1A1C20처럼 어두운 단색 장면 위에서만 사용합니다. 흰 아이콘과 `gray.950`의 대비는 17.061:1입니다.
 - 이미지 위에 둘 때는 아이콘 주변 모든 픽셀에서 3:1을 확인하거나 [Overlay](./overlay.md)로 배경을 어둡게 만듭니다.
+- Disabled 아이콘은 Neutral과 같은 `gray.500`에 `opacity.disabled`를 적용합니다. `gray.950` 위 합성 색은 #5A5C60, 대비는 2.547:1이며 Disabled의 수치 대비 예외에 해당합니다 — [Accessibility](../foundations/accessibility.md) 참고.
 - 비활성 아이콘의 불투명도는 `opacity.disabled`를 사용합니다. 다른 값으로 바꾸지 않습니다.
+
+### Disabled + Loading
+
+Disabled와 Loading이 함께 주어지면 Icon 대신 Spinner를 유지하고, 동작과 semantics는 Disabled를 따릅니다.
+
+| 변형 | 버튼 크기 | 배경 | Spinner |
+|---|---|---|---|
+| Neutral | 100% | `gray.50` #F9F9FA | `border.default` #848184, 불투명도 100% |
+| Brand | 100% | `gray.50` #F9F9FA | `border.default` #848184, 불투명도 100% |
+| Overlay | 100% | 없음 | `white` #FFFFFF, 불투명도 100% |
+
+- Spinner에는 `opacity.disabled`를 적용하지 않습니다. 처리 중임을 알리는 유일한 표시이므로 흐리게 하지 않습니다.
+- `border.default` Spinner와 `gray.50` 배경의 대비는 3.659:1로 그래픽 기준 3:1을 충족합니다.
+- 누를 수 없고 focus 순서에서 제외하며 ring을 표시하지 않습니다. 보조 기술에는 disabled state와 처리 중 상태를 함께 알립니다.
 
 ### 전환
 
@@ -84,12 +101,13 @@ Pressed의 95%는 `motion.scale.pressed`이며 중심점을 고정한 채 `motio
 |---|---|---|
 | 크기 | 12 × 12px | 현재 대응 토큰 없음 |
 | 선 두께 | 1.5px | `stroke.width.regular` |
+| 형태 | 원 둘레의 4분의 1을 비운 호 | `radius.full` |
 | 배치 | 아이콘을 대체하고 중앙 정렬 | — |
 | 회전 | 한 바퀴 1000ms, 등속, 끝없이 반복 | `motion.duration.spinner`, `motion.easing.linear` |
 
 ### Focused
 
-Focused는 Default·Pressed·Loading 위에 결합되며, focusable hit area 바깥에 공통 ring을 더합니다.
+Focused는 Default·Pressed·Loading 위에 결합되며(Disabled + Loading 제외), focusable hit area 바깥에 공통 ring을 더합니다.
 
 | 항목 | 값 | 토큰 |
 |---|---|---|
@@ -107,4 +125,4 @@ S·M·L은 48 × 48 focusable hit area를, XL은 56 × 56 버튼 프레임을 ri
 - **접근성 이름을 반드시 제공합니다.** 화면에 라벨이 없어도 보조 기술에는 행동의 목적이 전달되어야 합니다 — [Accessibility](../foundations/accessibility.md) 참고.
 - **S·M·L의 시각 크기를 hit area로 사용하지 않습니다.** 별도 영역으로 `spacing.48`의 최소 48 × 48을 확보합니다.
 - **Pressed에서는 중심점을 유지한 채 95%로 축소합니다.** 주변 레이아웃은 움직이지 않습니다.
-- **Loading에서는 Icon만 Spinner로 교체합니다.** 접근성 이름은 유지하고 처리 중 상태를 함께 알립니다.
+- **Loading에서는 Icon만 Spinner로 교체합니다.** 접근성 이름은 유지하고 처리 중 상태를 함께 알립니다. Loading 중에는 누름을 받지 않습니다.

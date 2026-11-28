@@ -26,6 +26,8 @@ Header와 Body 중 하나 이상은 반드시 있어야 합니다. 사용하지 
 
 | 옵션 | 값 | 용도 |
 |---|---|---|
+| Surface | Default / Secondary | Card가 까는 배경 |
+| Elevation | Raised / Flat / Stage | Card가 떠 있는 정도. 모서리와 그림자를 함께 결정 |
 | Padding | M / L | 화면 안에서 Card가 차지하는 비중 |
 | Interaction | Static / Interactive | Card 전체가 하나의 이동 행동인지 결정 |
 | Media | None / Top | 이미지·일러스트를 Card 상단 가장자리까지 표시 |
@@ -41,6 +43,8 @@ Header와 Body 중 하나 이상은 반드시 있어야 합니다. 사용하지 
 - Footer Action은 최대 2개입니다. 3개 이상의 행동이 필요하면 Card를 나누거나 [Bottom Sheet](./bottom-sheet.md)로 옮깁니다.
 - Media는 Card 상단에만 둡니다. Content 중간이나 하단에 이미지가 필요하면 Body 안의 콘텐츠로 배치하고 Content padding을 유지합니다.
 - Card 안에 Card를 넣지 않습니다. Card 안의 묶음은 간격으로 구분합니다.
+- 모서리와 그림자는 Elevation이 한 쌍으로 정합니다. Stage의 모서리에 Raised의 그림자를 쓰는 것처럼 따로 고르지 않습니다.
+- Surface와 Elevation은 서로 독립적으로 고릅니다.
 
 ## 공통 스펙
 
@@ -48,9 +52,8 @@ Header와 Body 중 하나 이상은 반드시 있어야 합니다. 사용하지 
 |---|---|---|
 | 너비 | 부모가 제공하는 너비를 채움, 화면 기준으로는 좌우 여백 안쪽 | `layout.screen.padding-x` |
 | 높이 | 콘텐츠와 padding에 맞게 늘어남 | — |
-| 배경 | `elevation.surface.default` #FFFDFC | `elevation.surface.default` |
-| 모서리 | 사방 12px | `radius.md` |
-| 그림자 | `0 1px 4px rgba(26, 28, 32, .08)` | `elevation.shadow.s1` |
+| 배경 | [Surface](#surface)가 결정 | — |
+| 모서리 · 그림자 | [Elevation](#elevation)이 결정 | — |
 | 테두리 | 없음 | — |
 | 쌓임 순서 | 기본 페이지 레이아웃과 같은 층 | `elevation.z.default` |
 | 이웃한 Card 사이 간격 | 16px | `layout.gap.block` |
@@ -58,6 +61,27 @@ Header와 Body 중 하나 이상은 반드시 있어야 합니다. 사용하지 
 Card는 `elevation.surface.basement` #FAF7F4 같은 화면 배경 위에 둡니다. 바텀 시트·다이얼로그처럼 이미 떠 있는 표면 안에는 Card를 두지 않습니다.
 
 높이를 고정하지 않습니다. 같은 줄의 Card 높이를 맞춰야 하면 상위 레이아웃이 stretch로 맞추고, Card는 콘텐츠를 자르지 않습니다.
+
+### Surface
+
+| Surface | 배경 | 토큰 | 용도 |
+|---|---|---|---|
+| Default | `white` #FFFFFF | `color.white` | 목록·본문 Card. 기본값 |
+| Secondary | `background.secondary` #FAF7F4 | `color.background.secondary` | 학습 세션의 머리 영역처럼 주변과 다른 문맥임을 배경으로 알릴 때 |
+
+Header·Body의 색은 두 Surface에서 같습니다. Secondary 위에서 Overline은 5.116:1, Title은 15.985:1, 본문은 6.201:1, 이동 아이콘은 3.207:1입니다.
+
+### Elevation
+
+| Elevation | 모서리 | 그림자 | 토큰 | 용도 |
+|---|---|---|---|---|
+| Raised | 사방 12px | `0 1px 4px rgba(26, 28, 32, .08)` | `radius.md`, `elevation.shadow.s1` | 목록·본문 Card. 기본값 |
+| Flat | 사방 12px | 없음 | `radius.md` | 그림자로 띄울 필요 없이 배경 차이만으로 구분되는 자리 |
+| Stage | 사방 24px | `0 4px 16px rgba(26, 28, 32, .12)` | `radius.xl`, `elevation.shadow.s3` | 학습 내용이 전개되는 무대처럼 화면에서 혼자 앞에 서는 Card |
+
+- 한 목록 안에서는 같은 Surface와 Elevation을 사용합니다.
+- Stage는 한 화면에 하나만 둡니다.
+- Flat은 배경과 구분되는 Surface를 골라야 합니다. 같은 색의 배경 위에서는 Card의 경계가 보이지 않습니다.
 
 ### Padding
 
@@ -109,7 +133,7 @@ Action은 [Button](./button.md)을 **M 사이즈(36px), Fill**로 사용합니�
 |---|---|---|
 | 위치 | Card 상단, 좌우·상단 padding 없이 가장자리까지 | — |
 | 비율 | 사용처가 정한 고정 비율, 이미지는 비율 안을 채움 | — |
-| 모서리 | 상단 두 모서리만 Card와 같은 12px, 하단 0px | `radius.md` |
+| 모서리 | 상단 두 모서리만 Card와 같은 값(Raised·Flat 12px, Stage 24px), 하단 0px | `radius.md` / `radius.xl` |
 | Media ↔ Content | Content padding을 그대로 적용 | — |
 
 Media 위에 잠김·재생 같은 상태나 행동을 올려야 하면 [Overlay](./overlay.md)의 Area를 사용합니다.
@@ -122,12 +146,15 @@ Static Card는 상태가 없습니다. 안쪽 Button·Round Button은 각 컴포
 
 Interactive Card는 다음 상태를 가집니다.
 
-| 상태 | 배경 | 그림자 | 콘텐츠 |
-|---|---|---|---|
-| Default | `elevation.surface.default` #FFFDFC | `elevation.shadow.s1` | 기본 색 유지 |
-| Pressed | `gray.100` #F7F8F9 | `elevation.shadow.s1` | 기본 색 유지 |
+| 상태 | Card 크기 | 배경 | 그림자 | 콘텐츠 |
+|---|---|---|---|---|
+| Default | 100% | Surface의 배경 | Elevation의 그림자 | 기본 색 유지 |
+| Pressed | 95% | `gray.100` #F7F8F9 | Elevation의 그림자 | 기본 색 유지 |
 
-Pressed의 배경 전환은 `motion.duration.pressed` 150ms와 `motion.easing.easing`을 사용합니다. 크기·위치 animation은 사용하지 않고, 동작 줄이기가 켜져 있어도 색 변화는 유지합니다.
+Pressed의 95%는 `motion.scale.pressed`이며 중심점을 고정한 채 `motion.duration.pressed` 150ms · `motion.easing.easing`으로 줄어들고 같은 시간으로 돌아옵니다. 배경 전환도 같은 시간과 가속도를 사용합니다. 동작 줄이기가 켜져 있으면 축소하지 않고 배경 색 변화만 유지합니다 — [Motion](../foundations/motion.md) 참고.
+
+- 축소는 Card 전체에 한 번만 적용합니다. 안쪽 콘텐츠를 따로 줄이지 않고, 이웃한 Card와 주변 레이아웃은 움직이지 않습니다.
+- Pressed 배경은 Surface와 관계없이 `gray.100`입니다. 그 위에서 Overline은 5.136:1, Title은 16.045:1, 본문은 6.225:1, 이동 아이콘은 3.220:1입니다.
 
 Interactive Card에는 Disabled를 두지 않습니다. 아직 갈 수 없는 목적지는 Static Card로 표시하고 [Status Indicator](./indicator/status-indicator.md)의 Locked와 이유 문구를 함께 둡니다.
 
@@ -141,8 +168,9 @@ Interactive Card는 Default·Pressed 표현을 유지한 채 Card 바깥 윤곽�
 | Outer ring | 2px solid, `border.strong` #141115 | `stroke.width.strong`, `color.border.strong` |
 | Ring 사이 간격 | 0px | `spacing.0` |
 | 전체 외곽 범위 | 4px | `spacing.4` |
-| 형태 | Card의 바깥 윤곽을 따름 | `radius.md` |
+| 형태 | Card의 바깥 윤곽을 따름 | Elevation의 radius |
 
+- ring은 Elevation의 그림자를 유지한 채 그 위에 더합니다.
 - ring은 keyboard focus에만 표시합니다. 플랫폼별 적용은 [Accessibility의 Focus indicator](../foundations/accessibility.md#focus-indicator)를 따릅니다.
 - 이웃한 Card 사이 간격 16px이 ring 범위 4px보다 넓으므로 ring이 다른 Card에 가려지지 않습니다. 상위 스크롤 영역이 ring을 자르지 않는지 확인합니다.
 
@@ -150,12 +178,13 @@ Interactive Card는 Default·Pressed 표현을 유지한 채 Card 바깥 윤곽�
 
 | 입력·조건 | 결과 |
 |---|---|
+| Interactive Card를 누르는 동안 | Pressed 표현. 손을 떼면 Default로 돌아옴 |
 | Interactive Card 탭·클릭 | Card의 목적지로 이동 |
 | Interactive Card에서 Enter, button role이면 Space도 | 탭·클릭과 같은 결과 |
 | Static Card 탭·클릭 | 아무 동작 없음. 안쪽 control만 반응 |
 | 긴 Title·본문·큰 글자 | 높이가 콘텐츠에 맞게 늘어나며 내용 전체 표시 |
 
-Interactive Card는 Card 전체가 hit area입니다. 콘텐츠가 가장 적을 때도 높이는 Content padding과 Title만으로 48px 이상이 됩니다.
+Interactive Card는 Card 전체가 hit area이고 최소 높이는 48px(`spacing.48`)입니다.
 
 ## 접근성
 
@@ -173,8 +202,8 @@ Interactive Card는 Card 전체가 hit area입니다. 콘텐츠가 가장 적을
 Card는 표면을 소유하고, 콘텐츠는 slot에 조합해 확장합니다.
 
 1. **새 콘텐츠는 slot에 조합합니다.** 문장, 오디오 재생, 녹음 버튼처럼 과제별 콘텐츠는 Body에 기존 컴포넌트를 배치하고 Card의 variant를 늘리지 않습니다.
-2. **반복되는 조합은 전용 Card 스펙으로 이름을 붙입니다.** 여러 화면에서 같은 slot 조합이 반복되면 `Speak Card`처럼 Card를 기반으로 한 전용 스펙을 만듭니다. 전용 스펙은 slot 안의 콘텐츠·동작·문구만 정의하고 배경·모서리·그림자·Padding은 Card를 그대로 따릅니다.
-3. **표면 값을 전용 Card에서 바꾸지 않습니다.** 다른 배경·모서리·그림자가 필요하면 먼저 [Bottom Sheet](./bottom-sheet.md)나 [Dialog](./dialog.md) 같은 다른 표면이 맞는지 검토합니다. 그래도 Card가 맞다면 모든 Card에 적용되는 옵션으로 이 문서에 추가합니다.
+2. **반복되는 조합은 전용 Card 스펙으로 이름을 붙입니다.** 여러 화면에서 같은 slot 조합이 반복되면 `Speak Card`처럼 Card를 기반으로 한 전용 스펙을 만듭니다. 전용 스펙은 slot 안의 콘텐츠·동작·문구만 정의하고 배경·모서리·그림자·Padding은 Card의 Surface·Elevation·Padding 옵션에서 고릅니다.
+3. **표면 값을 전용 Card에서 바꾸지 않습니다.** Surface와 Elevation에 없는 배경·모서리·그림자가 필요하면 먼저 [Bottom Sheet](./bottom-sheet.md)나 [Dialog](./dialog.md) 같은 다른 표면이 맞는지 검토합니다. 그래도 Card가 맞다면 모든 Card에 적용되는 옵션 값으로 이 문서에 추가합니다.
 4. **새 상호작용은 별도 컴포넌트로 분리합니다.** 선택지처럼 Selected 상태가 필요하거나 끌어서 옮기는 Card는 Interaction 값을 늘리지 않고 전용 컴포넌트로 정의합니다.
 5. **새 Padding은 spacing 토큰에서 고릅니다.** Padding을 추가해도 Content 간격과 Header·Body 폰트는 유지하고, 필요한 값이 토큰에 없으면 만들지 않고 보고합니다.
 
@@ -184,6 +213,7 @@ Card는 표면을 소유하고, 콘텐츠는 slot에 조합해 확장합니다.
 - **모든 항목을 Card로 감싸지 않습니다.** 짧은 텍스트 한 줄의 반복은 목록으로 보여주고, 묶음이 필요한 정보만 Card로 만듭니다.
 - **화면의 중심 Card는 하나만 L로 둡니다.** 여러 Card가 모두 L이면 무엇이 중요한지 구분하기 어렵습니다.
 - **Card 전체를 누를 수 있을 때는 안에 버튼을 두지 않습니다.** 행동이 여러 개면 Static Card와 Footer Action을 사용합니다.
+- **Elevation은 강조가 아니라 자리에 맞춰 고릅니다.** 목록은 Raised, 배경 차이로 충분한 자리는 Flat, 화면의 무대는 Stage입니다. 눈에 띄게 하려고 Stage를 여러 개 두지 않습니다.
 - **그림자로만 누를 수 있음을 알리지 않습니다.** Interactive Card에는 이동 아이콘을 두고 Title로 목적지를 말합니다.
 - **Title은 기능 이름보다 내용을 말합니다.** Title과 Action 문구는 [Writing Tone](../foundations/writing-tone.md)을 따르고 마침표를 붙이지 않습니다.
 - **학습 콘텐츠는 원문을 유지합니다.** Body의 예문·지문은 UX writing 대상으로 고치거나 번역하지 않습니다.
