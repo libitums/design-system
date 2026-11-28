@@ -39,7 +39,7 @@
     },
     "pressed-shade": {
       "$value": "{opacity.8}",
-      "$description": "동작 줄이기에서 축소 대신 Pressed를 알리려고 밝은 Surface 위에 덮는 `black`의 불투명도. Round Button과 Learning Unit이 씁니다."
+      "$description": "동작 줄이기에서 축소 대신 Pressed를 알리려고 밝은 Surface 위에 덮는 `black`의 불투명도. Round Button, Learning Unit, Speech Mic, Playback Speed Toggle이 쓰고, Button Neutral은 같은 불투명도로 `white`를 덮습니다."
     },
     "surface": {
       "$value": "{opacity.90}",

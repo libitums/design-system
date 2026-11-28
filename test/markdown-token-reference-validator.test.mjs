@@ -34,9 +34,9 @@ async function createWorkspace(t, markdown) {
 test("현재 component 문서의 모든 token reference를 검증한다", async () => {
   const result = await validateMarkdownTokenReferences(repositoryRoot);
 
-  assert.equal(result.fileCount, 30);
+  assert.equal(result.fileCount, 39);
   assert.equal(result.tokenCount, 171);
-  assert.equal(result.exceptionCount, 39);
+  assert.equal(result.exceptionCount, 42);
   assert.equal(result.referenceCount > 100, true);
 });
 

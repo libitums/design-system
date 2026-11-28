@@ -60,6 +60,14 @@ description: libitum 디자인 시스템의 토큰과 컴포넌트 스펙으로 
 | 태그 | `components/tag.md` |
 | 토스트 | `components/toast.md` |
 | 스켈레톤 | `components/skeleton.md` |
+| 스피너 | `components/spinner.md` |
+| 빈 화면 안내 | `components/empty-state.md` |
+| 칩 (필터·선택) | `components/chip.md` |
+| 세그먼트 전환 | `components/segmented-control.md` |
+| 라디오·체크박스 표시 | `components/selection-control.md` |
+| 답안 판정 패널 | `components/answer-feedback.md` |
+| 말하기 마이크 | `components/speech-mic.md` |
+| 듣기 속도 전환 | `components/playback-speed-toggle.md` |
 | 설정 행 | `components/settings-cell.md` |
 | 학습 헤더 | `components/header/progress-header.md` |
 | 에피소드 헤더 | `components/header/episode-header.md` |
@@ -67,6 +75,7 @@ description: libitum 디자인 시스템의 토큰과 컴포넌트 스펙으로 
 | 페이지 점 인디케이터 | `components/indicator/page-indicator.md` |
 | 상태 배지 | `components/indicator/status-indicator.md` |
 | 단계 인디케이터 | `components/indicator/step-indicator.md` |
+| 칸 진행 막대 | `components/indicator/segment-indicator.md` |
 | 답안 판정 라벨 | `components/indicator/answer-label.md` |
 
 ## 자주 틀리는 것

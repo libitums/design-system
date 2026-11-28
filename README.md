@@ -66,9 +66,17 @@ CONSUMING.md   Frontend package 설치·사용·upgrade 가이드
 | `tag.md` | 짧은 라벨을 알약 모양으로 붙이는 읽기 전용 표시 |
 | `toast.md` | 화면 위에 잠깐 떠서 결과나 새 소식을 알리는 표면 |
 | `skeleton.md` | 값을 받기 전 자리를 잡아 두는 표시 |
+| `spinner.md` | 진행 중임을 알리는 회전 표시 |
+| `empty-state.md` | 목록이나 화면에 보여줄 것이 없을 때 그 자리를 채우는 안내 |
+| `chip.md` | 누르면 켜지고 꺼지는 알약 필터·선택 control |
+| `segmented-control.md` | 한 줄 트랙에서 2~3개 보기 중 하나를 고르는 control |
+| `selection-control.md` | 행·카드 안에서 선택 여부를 보여주는 Radio·Checkbox 표시 |
+| `answer-feedback.md` | 답을 확정한 뒤 판정·정답·다음 행동을 알리는 Panel · Verdict · Reveal |
+| `speech-mic.md` | 말하기 답을 녹음하고 음량·남은 시간을 보여주는 큰 마이크 control |
+| `playback-speed-toggle.md` | 듣기 속도를 보통 / 천천히로 바꾸는 알약 control |
 | `settings-cell.md` | 설정 하나를 한 줄로 보여주고 바꾸거나 이동하는 행 |
 | `header/` | progress-header · back-header · episode-header |
-| `indicator/` | page · status · step · answer-label |
+| `indicator/` | page · status · step · segment · answer-label |
 
 ## Assets
 

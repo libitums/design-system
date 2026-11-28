@@ -11,6 +11,7 @@
 - 엽전 재화 색 token 5개를 추가했습니다. `brand.coin` #C27A22는 아이콘·그래픽, `brand.coin-strong` #8E5414는 그래픽의 그늘, `brand.coin-surface` #FFF4E0는 배경 표면, `brand.coin-border` #F3DDB3는 테두리·구분선, `brand.coin-text` #9A5E12는 수와 텍스트에 씁니다. `brand.coin-text`는 흰 배경과 5.271:1, `brand.coin-surface`와 4.837:1입니다. `brand.coin`은 흰 배경과 3.442:1이라 텍스트에는 쓰지 않고, `brand.coin-border`는 승인된 시각 예외가 적용되는 표현에만 씁니다. CSS 변수 `--libitum-color-brand-coin`·`-coin-strong`·`-coin-surface`·`-coin-border`·`-coin-text`와 TypeScript export로 배포합니다.
 - 아이콘 5개를 추가했습니다. `2-items/ticket`(학습 티켓), `8-ui/more`(가로 점 셋 더보기), `8-ui/chevron-right`(선 꺾쇠), `8-ui/backspace`(자판 지우기), `12-misc/five-pointed-star-02`(`five-pointed-star`와 같은 실루엣의 선형 별)입니다. 선형도 stroke 없이 채운 외곽선 도형이라 세트의 `fill="currentColor"` 규칙을 그대로 따릅니다. `@libitums/icons/{name}`, `no-padding/*`, `lynx/*` 경로로 배포합니다.
 - 문서만: 컴포넌트 스펙 [Episode Header](./components/header/episode-header.md), [Tag](./components/tag.md), [Toast](./components/toast.md), [Skeleton](./components/skeleton.md)을 추가했습니다. package 산출물 변경 없음.
+- 문서만: 컴포넌트 스펙 [Spinner](./components/spinner.md), [Empty State](./components/empty-state.md), [Chip](./components/chip.md), [Segmented Control](./components/segmented-control.md), [Selection Control](./components/selection-control.md), [Segment Indicator](./components/indicator/segment-indicator.md), [Answer Feedback](./components/answer-feedback.md), [Speech Mic](./components/speech-mic.md), [Playback Speed Toggle](./components/playback-speed-toggle.md)을 추가했습니다.
 
 ### Changed
 
@@ -22,6 +23,7 @@
   - Option Selector에 Outlined-subtle, Feedback(Correct / Incorrect), 보조 줄(Romanization · Meaning)을 추가하고 Outlined의 테두리·Selected 색을 바꿨습니다.
   - Visual Novel Dialog에 Aside, Romanization, Translation, Header switch를, Chat Bubble에 Supplement(Translation / Annotation)와 Reveal을 추가했습니다.
   - Learning Unit에 Checking을 추가하고 Narrative 배지를 Ring이 끊긴 자리의 아이콘으로 바꿨습니다. Special Unit의 기본 아이콘을 `12-misc/five-pointed-star`로 바꾸고 Icon 옵션을 추가했습니다.
+  - Back Header를 Surface(Elevated / Plain / None)가 뒤로가기 형태·높이·제목 타이포를 함께 정하는 구조로 다시 정의했습니다. Plain과 None은 뒤로가기에 Round Button을 씁니다.
   - Stat Button의 Metric을 Streak / Trophy / Coin / Ticket으로 바꾸고 Coin의 Plus 상자를 추가했습니다. Tag에 Coin Tone을 추가했습니다.
   - Stat Button의 Count를 `typography.label.m`, 높이를 40px로 바꾸고 Surface·Height·Density·Interaction 옵션과 값 변화 전환을 추가했습니다.
   - Back Header·Progress Header의 48 × 48 control 배치, Text Field·Compact Numeric Input의 Focused 테두리(`brand.strong`), Round Button의 Overlay Disabled·Disabled + Loading을 바꿨습니다.

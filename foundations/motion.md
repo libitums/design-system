@@ -97,7 +97,7 @@
 
 | 토큰 | 값 | 용도 |
 |---|---:|---|
-| `motion.scale.pressed` | 0.95 | Button, Round Button, Learning Unit, Interactive Card, Option Selector의 Option Item이 눌렸을 때 |
+| `motion.scale.pressed` | 0.95 | Button, Round Button, Learning Unit, Interactive Card, Option Selector의 Option Item, Speech Mic, Playback Speed Toggle이 눌렸을 때 |
 | `motion.scale.enter` | 0.96 | Dialog처럼 화면 가운데 떠 있는 표면이 나타나기 시작할 때 |
 | `motion.scale.reward` | 0.8 | 성취를 강조하는 요소가 나타나기 시작할 때 |
 
@@ -116,14 +116,14 @@
 | 색 | ○ | 배경·테두리·글자·아이콘. `motion.duration.color` |
 | 그림자 | ○ | 상태 색 변화와 같은 시간에 함께 바꿈. 단독 animation 없음 |
 | 크기 | ○ | `motion.scale.*`의 세 경우만. 중심 고정 |
-| 위치 | ○ | 시트 올라옴, Toast 등장, Toggle Knob, 화면 전환, Special Unit Pressed의 Face 내려앉음, Stat Button Count 굴림, Episode Header Fill·Sheen, Skeleton Shimmer. 같은 층의 이웃 요소를 밀어내지 않음 |
-| 너비 | ○ | 진행 바 채움, Page Indicator 알약만. 그 밖의 레이아웃 크기는 즉시 반영 |
+| 위치 | ○ | 시트 올라옴, Toast 등장, Toggle Knob, 화면 전환, Special Unit Pressed의 Face 내려앉음, Stat Button Count 굴림, Episode Header Fill·Sheen, Skeleton Shimmer, Answer Feedback Panel 등장. 같은 층의 이웃 요소를 밀어내지 않음 |
+| 너비 | ○ | 진행 바 채움, Page Indicator 알약, Segment Indicator의 Timed Fill만. 그 밖의 레이아웃 크기는 즉시 반영 |
 | 회전 | △ | Spinner만. `motion.duration.spinner` · `motion.easing.linear` |
 | Blur 반경 | × | Overlay의 blur는 불투명도로만 나타나고 사라짐 |
 | 글자 크기·굵기 | × | 강조는 색과 Variant로 |
 | 항목 추가·삭제 재배치 | × | 목록 항목은 즉시 나타나고 사라짐. 순차 등장(stagger)을 쓰지 않음 |
 
-레이아웃을 바꾸는 속성은 진행 바와 Page Indicator의 너비 두 곳이 전부입니다. 둘 다 이웃 요소의 위치를 바꾸지 않는 고정 영역 안에서만 움직입니다.
+레이아웃을 바꾸는 속성은 진행 바, Page Indicator, Segment Indicator Timed Fill의 너비 세 곳이 전부입니다. 모두 이웃 요소의 위치를 바꾸지 않는 고정 영역 안에서만 움직입니다.
 
 ---
 
@@ -136,7 +136,7 @@
 | 문제·대사가 표시됨 | 없음. 즉시 표시 | — | — |
 | Typewriter 대사가 드러남 | 글자 하나씩. 탭하면 남은 글자 즉시 표시 | `reveal` × 글자 수 | `linear` |
 | 답을 고르거나 입력함 | 색 전환 | `color` / `pressed` | `easing` |
-| 판정이 나옴 | Answer Label 색 전환. 크기·위치 변화 없음 | `color` | `easing` |
+| 판정이 나옴 | Answer Label 색 전환. Answer Feedback Panel은 아래에서 올라옴 | `color` / `sheet` | `easing` / `enter` |
 | 진행률이 오름 | 진행 바 채움과 진행률 숫자 함께 갱신 | `progress` | `enter` |
 | 다음 문제·장면으로 넘어감 | 화면 전환 | `page` | `enter` / `exit` |
 | 학습 단위를 끝냄, 재화를 얻음 | 불투명도 0 → 1, `scale.reward` → 1 | `reward` | `enter-expressive` / `exit-expressive` |
@@ -178,6 +178,14 @@
 | [Visual Novel Dialog](../components/visual-novel-dialog.md) | Typewriter 글자, Variant 색, Header switch 색 | `reveal` / `color` | `linear` / `easing` | Reveal을 Instant로 |
 | [Toast](../components/toast.md) | Top의 위치·불투명도 | `d6` / `d4` | `enter` / `exit` | 위치 대신 불투명도 |
 | [Skeleton](../components/skeleton.md) | Shimmer 위치 | `d9` | `linear` | Shimmer 생략 |
+| [Spinner](../components/spinner.md) | Arc 회전 | `spinner` | `linear` | 회전 유지 |
+| [Chip](../components/chip.md) | 색 | `color` / `pressed` | `easing` | 유지 |
+| [Segmented Control](../components/segmented-control.md) | 색 | `color` / `pressed` | `easing` | 유지 |
+| [Selection Control](../components/selection-control.md) | Ring·Box·Dot·Tick 색 | `color` | `easing` | 유지 |
+| [Segment Indicator](../components/indicator/segment-indicator.md) | Timed의 Current Fill 너비 | 콘텐츠 길이 | `linear` | Fill을 Track의 절반에 세움 |
+| [Answer Feedback](../components/answer-feedback.md) | Panel 위치·불투명도, Steady의 Body 불투명도 | `sheet` / `d4` | `enter` | 위치 대신 불투명도 |
+| [Speech Mic](../components/speech-mic.md) | Button 색, Pressed `scale.pressed`, Level bars 높이, Ring Arc | `color` / `pressed`, 음량·남은 시간 | `easing` | 축소 대신 Button 위 `opacity.pressed-shade` 막. Level bars 고정, Ring 유지 |
+| [Playback Speed Toggle](../components/playback-speed-toggle.md) | 색, Pressed `scale.pressed` | `color` / `pressed` | `easing` | 축소 대신 알약 위 `opacity.pressed-shade` 막. 색 유지 |
 
 컴포넌트 문서의 값과 이 표가 다르면 컴포넌트 문서를 먼저 고치고 표를 맞춥니다. 새 컴포넌트는 이 표에 행을 추가합니다.
 
@@ -191,7 +199,7 @@
 |---|---|
 | 색·불투명도 전환 | 원래 토큰 그대로 유지 |
 | 이동·확대·회전 | 제거하고 불투명도 전환으로 대체. `motion.duration.d2` 100ms · `motion.easing.linear` |
-| Round Button·Learning Unit Pressed | `scale.pressed` 축소를 없애고 Surface 위에 `color.black`을 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. `motion.duration.pressed` · `motion.easing.easing` |
+| Round Button·Learning Unit·Speech Mic·Playback Speed Toggle Pressed | `scale.pressed` 축소를 없애고 Surface 위에 `color.black`을 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. `motion.duration.pressed` · `motion.easing.easing` |
 | Button Pressed | `scale.pressed` 축소를 없애고 Neutral은 Surface 위에 `color.white`를 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. 그 밖의 변형은 색 변화만 |
 | Interactive Card·Option Item Pressed | `scale.pressed` 축소를 없애고 Pressed 색 변화만 유지 |
 | Special Unit Pressed | Face 이동과 Shade 오프셋 변화를 없애고 Face 위에 `color.black`을 `opacity.pressed-shade` 8%로 덮어 눌림을 알림. `motion.duration.pressed` · `motion.easing.easing` |
@@ -201,7 +209,9 @@
 | Stat Button Count | 이동 없이 새 값을 불투명도로 표시. `d2` · `linear` |
 | Skeleton Shimmer | 그리지 않음. 멈춘 Bar·Block과 접근성 이름이 기다리는 중임을 알림 |
 | Expressive | `scale.reward`를 없애고 불투명도만 `d2` · `linear` |
-| Spinner(Button·Round Button) | 회전 유지. 진행 중임을 알리는 유일한 수단이므로 멈추지 않음 |
+| Segment Indicator Timed Fill | 움직이지 않고 Track의 절반에 세움. 저절로 다음으로 넘기지 않음 |
+| Speech Mic Level bars | 음량을 따르지 않고 고정 높이로 표시. Ring은 남은 시간을 계속 반영 |
+| [Spinner](../components/spinner.md) | 회전 유지. 진행 중임을 알리는 유일한 수단이므로 멈추지 않음 |
 | 화면 전환 | 플랫폼 기본 reduce motion 전환(crossfade)을 따름 |
 
 | 플랫폼 | 감지 |
