@@ -83,6 +83,26 @@
         "$description": "보석·재화 계열의 보조 텍스트와 그래픽에 사용하는 색. 흰 배경과 3.828:1이므로 24px 미만의 일반 텍스트와 18.67px 미만의 Bold 텍스트에는 사용하지 않습니다.",
         "$value": "#4B8B9E"
       },
+      "coin": {
+        "$description": "엽전 재화의 아이콘과 그래픽에 사용하는 황동색. 흰 배경과 3.442:1이므로 텍스트에는 사용하지 않습니다.",
+        "$value": "#C27A22"
+      },
+      "coin-strong": {
+        "$description": "엽전 그래픽의 그늘과 두께를 그리는 짙은 황동색",
+        "$value": "#8E5414"
+      },
+      "coin-surface": {
+        "$description": "엽전 재화 정보를 담는 배경 표면색",
+        "$value": "#FFF4E0"
+      },
+      "coin-border": {
+        "$description": "엽전 재화 표면의 테두리와 구분선에 사용하는 색. 수치 대비 예외가 적용되는 표현에만 씁니다.",
+        "$value": "#F3DDB3"
+      },
+      "coin-text": {
+        "$description": "엽전 재화의 수와 텍스트에 사용하는 색. 흰 배경과 5.271:1, coin-surface와 4.837:1입니다.",
+        "$value": "#9A5E12"
+      },
       "reward-border": { "$value": "#C94B09" },
       "reward-disabled-surface": { "$value": "#FFF0E6" },
       "reward-disabled-text": { "$value": "#D89A70" }

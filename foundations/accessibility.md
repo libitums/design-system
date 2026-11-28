@@ -108,7 +108,6 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 | Learning Unit Available 아이콘 | `brand.primary` #F46B18 | `brand.reward-disabled-surface` #FFF0E6 | 2.708:1 | 3:1 | 학습 유형은 접근성 이름으로 전달 |
 | [Stat Button](../components/stat-button.md) Streak 아이콘 | `brand.secondary` #FF8D28 | `white` #FFFFFF | 2.310:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
 | Stat Button Trophy 아이콘 | `feedback.warning` #FFC500 | `white` #FFFFFF | 1.586:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
-| Stat Button Gem 아이콘 | `brand.gem` #00C3FF | `white` #FFFFFF | 2.049:1 | 3:1 | 4.5:1 이상의 Count, 접근성 이름 |
 | Stat Button 테두리 | `gray.50` #F9F9FA | `white` #FFFFFF | 1.052:1 | 3:1 | 버튼은 Count와 아이콘으로 식별 |
 | [Settings Cell](../components/settings-cell.md) 구분선·group 테두리 | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 각 행은 Title로 식별, 목록 semantics |
 | Round Button Neutral 동작 줄이기 Pressed 아이콘 | `fg.neutral-subtle` #868B94 | `gray.100` 위 `black` `opacity.pressed-shade` 합성 #E3E4E5 | 2.693:1 | 3:1 | `motion.duration.pressed` 150ms의 일시 상태, 식별은 Default(3.220:1)에서 끝남, 접근성 이름 |

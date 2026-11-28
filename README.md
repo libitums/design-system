@@ -5,7 +5,7 @@
 ```
 foundations/   토큰과 원칙 — 모든 값의 출처
 components/    컴포넌트 스펙
-assets/icons/  아이콘 SVG 817개 × 2 변형
+assets/icons/  아이콘 SVG 822개 × 2 변형
 src/           검증·생성 로직 (tooling 계층)
 scripts/       build·validate CLI 진입점
 test/          파이프라인 테스트
@@ -22,7 +22,7 @@ CONSUMING.md   Frontend package 설치·사용·upgrade 가이드
 
 | 파일 | 내용 |
 |---|---|
-| `color.json` | 41색 — gray scale 13 (gray 11 + white + black), brand 12, feedback 10, background 3, border 3 |
+| `color.json` | 46색 — gray scale 13 (gray 11 + white + black), brand 17, feedback 10, background 3, border 3 |
 | `typography.json` | 22 스타일 — accent / display / heading / body / caption / label / button / dialogue |
 | `font-delivery.md` | Web·iOS·Android·ReactLynx 폰트 제공 · 라이선스 · fallback 정책 |
 | `accessibility.md` | hit area · 대비 · 키보드 · focus · accessible semantics 기준 |
@@ -72,7 +72,7 @@ CONSUMING.md   Frontend package 설치·사용·upgrade 가이드
 
 ## Assets
 
-`assets/icons/`에 SVG 817개가 12개 카테고리로 나뉘어 있고, 각각 두 변형이 있습니다.
+`assets/icons/`에 SVG 822개가 12개 카테고리로 나뉘어 있고, 각각 두 변형이 있습니다.
 
 - **`padding/`** — 고정 viewBox(`0 0 10 10`). 광학 크기가 일정해 UI에 쓰는 기본값입니다.
 - **`no-padding/`** — 아이콘별로 잘라낸 viewBox. 프레임을 꽉 채워야 할 때만 씁니다.
@@ -146,7 +146,7 @@ Markdown 링크는 상대 경로의 대소문자와 대상 heading anchor까지 
 
 SVG 아이콘은 `padding`과 `no-padding`의 `category/name.svg` 2단계 상대 경로가 한 쌍이어야 합니다. `padding`의 viewBox는 `0 0 10 10`으로 고정하고, 모든 SVG의 root와 별도 fill 선언은 `currentColor`만 허용합니다. CSS 키워드인 `currentColor` 비교는 ASCII 대소문자를 구분하지 않습니다. 파일명은 변형 안에서 대소문자를 무시하고 고유해야 하며, 잘못된 XML, XML 주석·DOCTYPE, 지원하지 않는 child element는 파싱 오류로 처리합니다.
 
-`npm run build`는 검증을 먼저 실행한 뒤 기본 token 138개를 `packages/design-tokens/dist/css/variables.css`, typography 변수 116개를 `packages/design-tokens/dist/css/typography.css`에 생성합니다. Foundation token 166개는 `packages/design-tokens/dist/index.js`와 `index.d.ts`로 생성합니다. 배포된 package에서는 다음 경로로 불러옵니다.
+`npm run build`는 검증을 먼저 실행한 뒤 기본 token 143개를 `packages/design-tokens/dist/css/variables.css`, typography 변수 116개를 `packages/design-tokens/dist/css/typography.css`에 생성합니다. Foundation token 171개는 `packages/design-tokens/dist/index.js`와 `index.d.ts`로 생성합니다. 배포된 package에서는 다음 경로로 불러옵니다.
 
 ```css
 @import "@libitums/design-tokens/css/variables.css";
@@ -189,7 +189,7 @@ import heartNoPadding from "@libitums/icons/no-padding/heart";
 const iconSources = { heart, heartNoPadding };
 ```
 
-`@libitums/icons/manifest.json`에는 817개 아이콘의 export 이름, 원본 이름, category, 두 variant 경로가 들어 있습니다. ReactLynx는 `<image>`가 SVG를 지원하지 않으므로 SVG XML을 그대로 받는 `<svg>` 요소용 export를 따로 제공합니다. `@libitums/icons/lynx/{name}`과 `@libitums/icons/lynx/no-padding/{name}`은 SVG XML `string`을 내보내고, `@libitums/icons/lynx`의 `withIconColor(content, color)`로 `currentColor`를 지정한 색으로 바꿉니다. 접근성 이름은 이 package에 포함하지 않습니다. 필요한 플랫폼 구현은 이 저장소가 `packages/`에서 제공하며 소비 저장소가 따로 구현하지 않습니다.
+`@libitums/icons/manifest.json`에는 822개 아이콘의 export 이름, 원본 이름, category, 두 variant 경로가 들어 있습니다. ReactLynx는 `<image>`가 SVG를 지원하지 않으므로 SVG XML을 그대로 받는 `<svg>` 요소용 export를 따로 제공합니다. `@libitums/icons/lynx/{name}`과 `@libitums/icons/lynx/no-padding/{name}`은 SVG XML `string`을 내보내고, `@libitums/icons/lynx`의 `withIconColor(content, color)`로 `currentColor`를 지정한 색으로 바꿉니다. 접근성 이름은 이 package에 포함하지 않습니다. 필요한 플랫폼 구현은 이 저장소가 `packages/`에서 제공하며 소비 저장소가 따로 구현하지 않습니다.
 
 아이콘 bundle 검증은 고정된 `@lynx-js/rspeedy` 0.16.5 production build로 빈 entry와 `heart` 단일 import를 비교합니다. Rspeedy 기본값에 따라 2KiB 미만 SVG는 data URI로 인라인되므로, 별도 SVG 파일 개수만 세지 않고 Rspack module graph와 raw·gzip bundle 증가량을 함께 검사합니다.
 

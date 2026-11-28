@@ -19,7 +19,7 @@ Tag는 Icon과 Label만 포함합니다. Tag가 붙는 항목의 제목·설명�
 | 옵션 | 값 | 용도 |
 |---|---|---|
 | Size | S / M / L | 붙는 자리의 밀도 |
-| Tone | Brand / Neutral / Positive / Warning | 라벨의 성격 |
+| Tone | Brand / Neutral / Positive / Warning / Coin | 라벨의 성격 |
 | Emphasis | Solid / Subtle | 화면 안에서의 강조 수준 |
 | Icon | 없음 / 있음 | Label의 뜻을 돕는 선행 아이콘 |
 
@@ -27,7 +27,7 @@ Tag는 Icon과 Label만 포함합니다. Tag가 붙는 항목의 제목·설명�
 
 - Label은 항상 표시합니다. Icon만 있는 Tag는 만들지 않습니다.
 - Icon은 M·L에서만 씁니다. S에는 Icon을 넣지 않습니다.
-- Warning은 Subtle만 있습니다. Warning Solid는 정의하지 않습니다.
+- Warning과 Coin은 Subtle만 있습니다. Solid는 정의하지 않습니다.
 - 한 항목에 Solid Tag는 하나만 붙입니다. 같은 줄에 여러 Tag를 나란히 둘 때는 Size와 Emphasis를 섞지 않습니다.
 - 사용처에서 Tone과 다른 배경·전경 색을 직접 지정하지 않습니다.
 
@@ -79,6 +79,7 @@ Tone은 Emphasis별 배경·전경 색 묶음입니다. Icon과 Label은 같은 
 | Neutral | `gray.900` #2A3038 | `fg.neutral-inverted` #FFFFFF | `gray.100` #F7F8F9 | `fg.neutral-muted` #555D6D |
 | Positive | `feedback.correct-text` #206541 | `fg.neutral-inverted` #FFFFFF | `feedback.correct-surface` #EDFFF3 | `feedback.correct-text` #206541 |
 | Warning | — | — | `feedback.warning-surface` #FFF4D6 | `feedback.warning-text` #2A3038 |
+| Coin | — | — | `brand.coin-surface` #FFF4E0 | `brand.coin-text` #9A5E12 |
 
 | Tone | 언제 |
 |---|---|
@@ -86,6 +87,7 @@ Tone은 Emphasis별 배경·전경 색 묶음입니다. Icon과 Label은 같은 
 | Neutral | 현재 선택, 한정, 분류처럼 강조 없이 알리는 속성 — `이용 중`, `LIMITED` |
 | Positive | 이미 얻었거나 익힌 것 — `아는 단어`, `받았어요` |
 | Warning | 다시 살펴볼 것 — `복습` |
+| Coin | 엽전으로 받거나 쓰는 것 — `보너스 +20` |
 
 ### 대비
 
@@ -95,6 +97,7 @@ Tone은 Emphasis별 배경·전경 색 묶음입니다. Icon과 Label은 같은 
 | Neutral | 13.305:1 | 6.225:1 |
 | Positive | 7.002:1 | 6.735:1 |
 | Warning | — | 12.142:1 |
+| Coin | — | 4.837:1 |
 
 Label은 모든 Size에서 18.67px 미만의 Bold 텍스트이므로 일반 텍스트 기준 4.5:1을 적용하고 모든 조합이 충족합니다. `brand.primary` #F46B18과 `feedback.correct` #35A66F는 흰 전경과 4.5:1 미만이므로 Tag의 배경으로 쓰지 않습니다. [Accessibility의 Brand Button 예외](../foundations/accessibility.md#brand-button-예외)도 적용하지 않습니다.
 
