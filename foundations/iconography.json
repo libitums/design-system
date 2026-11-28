@@ -8,13 +8,13 @@
         "source": {
           "path": "assets/icons",
           "format": "svg",
-          "count": 817,
+          "count": 822,
           "variants": ["no-padding", "padding"],
           "layout": "assets/icons/{variant}/{category}/{name}.svg"
         },
 
         "intrinsic": {
-          "$description": "Attributes shared by all 1634 SVG files (817 icons x 2 variants). Verified across the full set.",
+          "$description": "Attributes shared by all 1644 SVG files (822 icons x 2 variants). Verified across the full set.",
           "width": 24,
           "height": 24,
           "fill": "currentColor",
@@ -32,7 +32,7 @@
             "usage": "Default. Buttons, nav bars, lists, inline text - anywhere icons sit in a grid or next to each other."
           },
           "no-padding": {
-            "$description": "viewBox is trimmed to each icon's own bounding box (470 distinct viewBoxes). The glyph fills the frame edge to edge, so rendered size varies per icon.",
+            "$description": "viewBox is trimmed to each icon's own bounding box (472 distinct viewBoxes). The glyph fills the frame edge to edge, so rendered size varies per icon.",
             "viewBox": "per-icon",
             "uniform": false,
             "usage": "Only when the icon must fill its container exactly - hero art, spot illustration, custom-cropped composition. Do not mix with the padding variant in the same row."
@@ -41,17 +41,17 @@
 
         "categories": [
           { "id": "1-game", "count": 74 },
-          { "id": "2-items", "count": 54 },
+          { "id": "2-items", "count": 55 },
           { "id": "3-gear", "count": 67 },
           { "id": "4-nature", "count": 68 },
           { "id": "5-food", "count": 38 },
           { "id": "6-buildings", "count": 53 },
           { "id": "7-vehicles", "count": 57 },
-          { "id": "8-ui", "count": 100 },
+          { "id": "8-ui", "count": 103 },
           { "id": "9-media", "count": 91 },
           { "id": "10-editing", "count": 59 },
           { "id": "11-symbols", "count": 93 },
-          { "id": "12-misc", "count": 63 }
+          { "id": "12-misc", "count": 64 }
         ],
 
         "naming": {

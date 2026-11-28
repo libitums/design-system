@@ -17,7 +17,7 @@ Codex는 `.codex/skills/`, Claude Code는 `.claude/skills/`를 읽습니다. 두
 
 ```
 foundations/     토큰과 원칙 — 모든 값의 출처
-├── color.json            41색 (gray scale 13: gray 11 + white + black, brand 12, feedback 10, background 3, border 3)
+├── color.json            46색 (gray scale 13: gray 11 + white + black, brand 17, feedback 10, background 3, border 3)
 ├── typography.json       22 스타일 (accent / display / heading / body / caption / label / button / dialogue)
 ├── font-delivery.md      Web·앱 폰트 제공 · 라이선스 · fallback 정책
 ├── accessibility.md      hit area · 대비 · 키보드 · focus · accessible semantics
@@ -60,7 +60,7 @@ components/      컴포넌트 스펙
 ├── header/               progress-header · back-header · episode-header
 └── indicator/            page · status · step · answer-label
 
-assets/icons/    SVG 817개 × 2 변형 (padding / no-padding), 12 카테고리
+assets/icons/    SVG 822개 × 2 변형 (padding / no-padding), 12 카테고리
 src/             원본 검증·package 생성 로직 (tooling 계층)
 scripts/         build·validate CLI 진입점
 test/            파이프라인 자동 테스트

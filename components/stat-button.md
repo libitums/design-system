@@ -18,7 +18,8 @@ Stat Button은 Icon과 Count만 포함합니다. 지표의 이름과 설명은 �
 
 | 옵션 | 값 | 용도 |
 |---|---|---|
-| Metric | Streak / Trophy / Gem | 어떤 지표를 요약하는지 |
+| Metric | Streak / Trophy / Coin / Ticket | 어떤 지표를 요약하는지 |
+| Plus | Off / On | 눌러서 더 얻을 수 있는 재화인지. Coin에만 사용 |
 | Surface | None / White | 버튼 면을 칠하는지. 스크롤되는 콘텐츠 위에 떠 있으면 White |
 | Height | Hug / Bar | 상단 줄에서 옆의 원형 버튼과 높이를 맞추는지 |
 | Density | Default / Compact / Dense | 한 줄에 놓는 버튼 수와 화면 폭에 맞춘 가로 padding |
@@ -29,6 +30,7 @@ Stat Button은 Icon과 Count만 포함합니다. 지표의 이름과 설명은 �
 - Metric마다 Icon과 색이 정해져 있습니다. 다른 아이콘이나 색으로 바꾸지 않습니다.
 - Count에는 수만 넣습니다. `3일`이나 `+2`처럼 단위·증감을 붙이지 않고, 단위는 접근성 이름과 여는 표면이 설명합니다.
 - 한 화면에서 같은 Metric을 두 번 두지 않습니다.
+- Plus는 Coin의 Button에만 씁니다. Read-only와 다른 Metric에는 붙이지 않습니다.
 - 지표가 늘어나도 한 줄에 4개를 넘기지 않습니다. 넘으면 지표를 한 표면으로 모읍니다.
 - Surface None은 버튼 뒤가 움직이지 않는 단색 화면 배경일 때만 씁니다. 콘텐츠가 버튼 뒤로 지나가는 자리에는 White를 씁니다.
 - Height Bar는 화면 상단 줄에서만 씁니다. 그 밖의 자리는 Hug입니다.
@@ -72,9 +74,26 @@ Icon이 Count의 line-height보다 높으므로 높이는 Icon이 정합니다. 
 |---|---|---|---|
 | Streak | `4-nature/fire` | `brand.secondary` #FF8D28 | `brand.strong` #B94208 |
 | Trophy | `1-game/trophy` | `feedback.warning` #FFC500 | `feedback.warning-text` #2A3038 |
-| Gem | `2-items/diamond` | `brand.gem` #00C3FF | `gray.900` #2A3038 |
+| Coin | `2-items/coin` | `brand.coin` #C27A22 | `brand.coin-text` #9A5E12 |
+| Ticket | `2-items/ticket` | `brand.primary` #F46B18 | `brand.strong` #B94208 |
 
 Icon은 지표의 성격을 색으로 전하고, Count는 읽을 수 있는 대비를 가진 색을 씁니다. 두 색을 서로 바꾸지 않습니다.
+
+### Plus
+
+Plus On은 Count 뒤에 작은 `+` 상자를 붙여, 버튼을 누르면 재화를 더 얻는 표면이 열린다는 것을 알립니다.
+
+| 항목 | 값 | 토큰 |
+|---|---|---|
+| 상자 크기 | 18 × 18px | 현재 대응 토큰 없음 |
+| 상자 배경 | `brand.coin` #C27A22 | `color.brand.coin` |
+| 상자 아래 그늘 | 안쪽 아래 2px, `brand.coin-strong` #8E5414 | `spacing.2`, `color.brand.coin-strong` |
+| 상자 모서리 | 6px | `radius.sm` |
+| Count ↔ 상자 간격 | 4px | `spacing.4` |
+| `+` 글리프 | `11-symbols/plus`, `white` #FFFFFF | `color.white` |
+
+- 상자는 따로 누르는 자리가 아닙니다. 버튼 전체가 하나의 control이며 상자에 hit area나 focus를 두지 않습니다.
+- 상자는 접근성 트리에서 숨기고, 더 얻을 수 있다는 사실은 접근성 이름의 목적 문구가 전달합니다.
 
 ## 상태
 
@@ -95,14 +114,17 @@ Icon은 지표의 성격을 색으로 전하고, Count는 읽을 수 있는 대�
 | 조합 | 대비 |
 |---|---:|
 | Streak Count ↔ `white` 배경 | 5.461:1 |
-| Trophy Count ↔ `white` 배경 | 13.312:1 |
-| Gem Count ↔ `white` 배경 | 13.312:1 |
+| Trophy Count ↔ `white` 배경 | 13.305:1 |
+| Coin Count ↔ `white` 배경 | 5.271:1 |
+| Ticket Count ↔ `white` 배경 | 5.461:1 |
 | Streak Icon ↔ `white` 배경 | 2.310:1 (승인된 예외) |
 | Trophy Icon ↔ `white` 배경 | 1.586:1 (승인된 예외) |
-| Gem Icon ↔ `white` 배경 | 2.049:1 (승인된 예외) |
+| Coin Icon ↔ `white` 배경 | 3.442:1 |
+| Ticket Icon ↔ `white` 배경 | 3.016:1 |
+| Plus `+` 글리프 ↔ 상자 | 3.442:1 |
 | 테두리 ↔ `white` 표면 | 1.052:1 (승인된 예외) |
 
-Count는 12px 텍스트이므로 4.5:1을 적용하고 세 Metric 모두 충족합니다. Surface None은 `background.primary` #FFFDFC·`background.secondary` #FAF7F4처럼 밝은 화면 배경 위에서만 쓰고, 다른 배경에 두려면 Count 대비를 다시 확인합니다. Icon과 테두리는 기준에 미달하며 적용 범위와 기록 방식은 [Accessibility의 시각 예외](../foundations/accessibility.md#시각-예외)를 따릅니다.
+Count는 12px 텍스트이므로 4.5:1을 적용하고 네 Metric 모두 충족합니다. Surface None은 `background.primary` #FFFDFC·`background.secondary` #FAF7F4처럼 밝은 화면 배경 위에서만 쓰고, 다른 배경에 두려면 Count 대비를 다시 확인합니다. Streak·Trophy의 Icon과 테두리는 기준에 미달하며 적용 범위와 기록 방식은 [Accessibility의 시각 예외](../foundations/accessibility.md#시각-예외)를 따릅니다.
 
 ### Focus indicator
 
@@ -152,7 +174,7 @@ Focused는 상태의 색과 크기를 유지한 채 focusable hit area 바깥에
 - **값을 확인하는 중이면 이름으로 알립니다.** Skeleton은 접근성 트리에서 숨기고 이름에 확인 중임을 넣습니다.
 - **Icon은 접근성 트리에서 숨깁니다.** 지표의 종류는 이름이 전달합니다.
 - **최소 hit area는 48 × 48입니다.** 보이는 높이 40px·44px은 그대로 두고 투명 영역으로 확보합니다 — [Accessibility](../foundations/accessibility.md) 참고.
-- **지표를 색만으로 구분하지 않습니다.** Streak·Trophy·Gem은 아이콘 모양과 접근성 이름으로 구분합니다.
+- **지표를 색만으로 구분하지 않습니다.** Streak·Trophy·Coin·Ticket은 아이콘 모양과 접근성 이름으로 구분합니다.
 - **표면을 열면 focus를 그 안으로 옮깁니다.** 닫으면 열기 전의 Stat Button으로 되돌립니다. 자세한 규칙은 여는 표면의 스펙을 따릅니다.
 - **값이 바뀌면 조용히 바꾸지 않습니다.** 학습을 마쳐 수가 늘면 바뀐 값을 보조 기술에 알립니다.
 - **수는 로케일 표기를 따릅니다.** 자릿수 구분과 단위 표기는 [International Design](../foundations/international-design.md)을 따릅니다.
