@@ -130,7 +130,7 @@ Progress entrance가 Fill이면 Fill이 Track 왼쪽 밖에서 밀려 들어오�
 | Fill `white` ↔ Track `brand.reward-border` | 4.673:1 | 3:1 |
 | Track `brand.reward-border` ↔ `brand.primary` 배경 | 1.549:1 | 3:1 |
 
-Title은 24px Bold라 큰 텍스트 기준 3:1을 적용하고 충족합니다. Label과 Count는 12px 일반 텍스트라 4.5:1을 적용하며 3.016:1로 기준에 미달합니다. Track과 배경의 경계도 3:1에 미달합니다. 진행 정도는 Fill과 Track의 대비, Count의 수, 접근성 이름으로 함께 전달합니다.
+Title은 24px Bold라 큰 텍스트 기준 3:1을 적용하고 충족합니다. Label과 Count는 12px 일반 텍스트라 4.5:1을 적용하며 3.016:1로 기준에 미달합니다. Track과 배경의 경계도 3:1에 미달합니다. 진행 정도는 Fill과 Track의 대비, Count의 수, 접근성 이름으로 함께 전달합니다. 두 조합은 임시 예외이며 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 ## 접근성
 

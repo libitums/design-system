@@ -127,6 +127,38 @@ Brand Button의 Default·Loading 상태에 한해 배경 `brand.primary` #F46B18
 - 흰 배경의 `brand.primary`는 3.016:1로 그래픽 기준을 충족합니다. 흰 배경이 아닌 곳에서 `brand.primary`를 그래픽에 쓰려면 이 표에 먼저 추가합니다.
 - 검증 결과는 `approved-exception`으로 기록하고, WCAG 2.2 Level AA를 충족한 것으로 기록하지 않습니다.
 
+### 임시 시각 예외
+
+다음 조합은 기준에 미달하지만 승인된 예외가 아닙니다. 제품에 이미 쓰이고 있어 색을 바꾸거나 위 시각 예외 표로 옮기기 전까지만 임시로 허용합니다. 표에 적힌 컴포넌트·위치에만 적용하고, 새 컴포넌트나 다른 위치의 근거로 쓰지 않습니다.
+
+| 대상 | 색 | 배경 | 대비 | 기준 | 보완 수단 |
+|---|---|---|---:|---:|---|
+| [Bottom Navigator](../components/bottom-navigator.md) Active 알약·Action Surface·Action Active 고리 | `brand.primary` #F46B18 | `background.primary` #FFFDFC | 2.974:1 | 3:1 | 알약·원·고리 형태, selected state |
+| [Episode Header](../components/header/episode-header.md) Label·Count | `white` #FFFFFF | `brand.primary` #F46B18 | 3.016:1 | 4.5:1 | 24px Bold Title, 띠 전체의 접근성 이름 |
+| Episode Header Track | `brand.reward-border` #C94B09 | `brand.primary` #F46B18 | 1.549:1 | 3:1 | 4.673:1의 Fill, Count의 수 |
+| [Segment Indicator](../components/indicator/segment-indicator.md) Neutral Completed | `brand.primary` #F46B18 | `background.primary` #FFFDFC | 2.974:1 | 3:1 | 칠해진 칸의 수, 줄 전체의 위치 announcement |
+| Segment Indicator Neutral Current | `brand.secondary` #FF8D28 | `white` #FFFFFF | 2.310:1 | 3:1 | 칠해진 칸의 수, 줄 전체의 위치 announcement |
+| Segment Indicator Neutral Upcoming | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 칠해진 칸의 수, 줄 전체의 위치 announcement |
+| Segment Indicator Neutral Completed와 Upcoming 경계 | `brand.primary` #F46B18 | `gray.300` #EEEFF1 | 2.621:1 | 3:1 | 칠해진 칸의 수, 줄 전체의 위치 announcement |
+| Segment Indicator Neutral Current와 Upcoming 경계 | `brand.secondary` #FF8D28 | `gray.300` #EEEFF1 | 2.007:1 | 3:1 | 칠해진 칸의 수, 줄 전체의 위치 announcement |
+| [Speech Mic](../components/speech-mic.md) Checking Icon | `white` #FFFFFF | `brand.secondary` #FF8D28 | 2.310:1 | 3:1 | Status 문구, busy state |
+| Speech Mic Checking Button | `brand.secondary` #FF8D28 | `white` #FFFFFF | 2.310:1 | 3:1 | Status 문구, busy state |
+| Speech Mic Ring Arc | `brand.primary` #F46B18 | `background.elevated` #FFF3EA | 2.766:1 | 3:1 | `white` 표면과 3.016:1인 Arc의 길이, 시간 제한 사전 안내 |
+| [Answer Feedback](../components/answer-feedback.md) Panel Correct Badge | `feedback.correct` #35A66F | `feedback.correct-surface` #EDFFF3 | 2.955:1 | 3:1 | Title 문구, Icon 모양 |
+| [Option Selector](../components/option-selector.md) Outlined-subtle Default 테두리 | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 4.5:1 이상의 Label, hit area 전체 |
+| [Toast](../components/toast.md) Count 배경 | `brand.strong` #B94208 | `gray.900` #2A3038 | 2.437:1 | 3:1 | 5.461:1의 Label, 접근성 이름의 수 |
+| [Learning Unit](../components/learning-unit.md) Checking Surface | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 일시 상태, disabled·busy state |
+| Learning Unit Checking 아이콘 | `gray.300` #EEEFF1 | `gray.300` #EEEFF1 | 1.000:1 | 3:1 | 자리만 유지하는 일시 상태, disabled·busy state |
+| [Skeleton](../components/skeleton.md) Bar·Block | `gray.300` #EEEFF1 | `white` #FFFFFF | 1.151:1 | 3:1 | 일시 상태, 접근성 이름과 가까운 문구 |
+| [Empty State](../components/empty-state.md) Mark | `gray.100` #F7F8F9 | `white` #FFFFFF | 1.063:1 | 3:1 | 장식 면, Title과 Description |
+| [Playback Speed Toggle](../components/playback-speed-toggle.md) Off 배경 | `gray.100` #F7F8F9 | `white` #FFFFFF | 1.063:1 | 3:1 | 16.045:1의 Label, hit area 전체 |
+| Playback Speed Toggle On 동작 줄이기 Pressed Label | `fg.brand` #B94208 | `background.elevated` 위 `black` `opacity.pressed-shade` 합성 #EBE0D7 | 4.206:1 | 4.5:1 | `motion.duration.pressed` 150ms의 일시 상태, pressed state |
+| [Visual Novel Dialog](../components/visual-novel-dialog.md) Header switch Off Track | `gray.800` #555D6D | `gray.950` #1A1C20 | 2.578:1 | 3:1 | Knob의 위치, Label, 켜짐·꺼짐 state |
+
+- 임시 예외는 줄이는 것이 목표입니다. 색을 바꿔 기준을 충족하면 행을 지우고, 디자인 결정으로 남기기로 하면 위 시각 예외 표로 옮깁니다.
+- 이 표에 새 행을 더하려면 기준을 충족하는 token으로 바꿀 수 없는 이유를 먼저 확인합니다.
+- 검증 결과는 `temporary-exception`으로 기록하고, `approved-exception`이나 WCAG 2.2 Level AA 충족으로 기록하지 않습니다.
+
 ---
 
 ## Color와 상태
@@ -241,6 +273,7 @@ ReactLynx는 iOS와 Android의 접근성 동작이 다를 수 있으므로 한 �
 - Brand Button의 `brand.primary`/`white` 조합은 Default·Loading에만 쓰였는지 확인하고 `approved-exception`으로 별도 기록
 - 4.5:1 미만의 caption은 보조 정보인지 확인하고 `approved-exception`으로 별도 기록
 - 시각 예외 표의 조합이 표에 적힌 위치에만 쓰였는지 확인하고 `approved-exception`으로 별도 기록
+- 임시 시각 예외 표의 조합이 표에 적힌 위치에만 쓰였는지 확인하고 `temporary-exception`으로 별도 기록
 - Pointer 없이 keyboard만으로 전체 흐름 완료
 - focus 순서, `:focus-visible`, 두 색 ring, Disabled 제외, modal 진입·복귀 확인
 - iOS VoiceOver와 Android TalkBack에서 name·role·state·value 확인

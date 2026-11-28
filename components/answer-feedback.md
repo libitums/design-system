@@ -180,11 +180,13 @@ Answer Feedback은 누를 수 없는 표시 요소이므로 Pressed·Focused·Di
 | Panel Incorrect Title·Line ↔ 표면 | 6.201:1 |
 | Panel Correct Icon ↔ Badge | 3.072:1 |
 | Panel Incorrect Icon ↔ Badge | 3.942:1 |
-| Panel Correct Badge ↔ 표면 | 2.955:1 (미달) |
+| Panel Correct Badge ↔ 표면 | 2.955:1 (임시 예외) |
 | Panel Incorrect Badge ↔ 표면 | 3.564:1 |
 | Verdict Correct Icon·Label ↔ 배경 | 7.002:1 |
 | Verdict Incorrect Icon·Label ↔ 배경 | 6.859:1 |
 | Reveal Heading·Answer ↔ 배경 | 6.735:1 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Line·Verdict Label·Reveal Heading은 18.67px 미만이므로 일반 텍스트 기준 4.5:1을 적용합니다. Panel의 Title은 22px Bold라 큰 텍스트 기준 3:1을, Icon과 Badge는 그래픽 기준 3:1을 적용합니다. Correct의 Badge는 Panel 표면과 2.955:1이므로 판정은 Badge 색이 아니라 Title 문구와 Icon 모양으로 알립니다.
 

@@ -107,9 +107,11 @@ Surface와 Icon은 바깥 원과 같은 중심에 둡니다. Status가 바뀌어
 | Default Icon ↔ Surface | 2.286:1 (승인된 예외) |
 | Available Surface ↔ `white` 표면 | 1.114:1 (승인된 예외) |
 | Available Icon ↔ Surface | 2.708:1 (승인된 예외) |
-| Checking Surface ↔ `white` 표면 | 1.151:1 (미달) |
-| Checking Icon ↔ Surface | 1.000:1 (미달) |
+| Checking Surface ↔ `white` 표면 | 1.151:1 (임시 예외) |
+| Checking Icon ↔ Surface | 1.000:1 (임시 예외) |
 | 배지 아이콘 ↔ `white` 표면 | 17.061:1 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Ring은 장식 테두리이고 상태는 Surface 색과 글리프, 보조 기술의 state로 전달합니다. Checking은 입력을 받지 않는 일시 상태이며 Icon을 일부러 보이지 않게 두고 disabled·busy state로 전달합니다. 기준에 미달하는 조합의 적용 범위와 기록 방식은 [Accessibility의 시각 예외](../foundations/accessibility.md#시각-예외)를 따릅니다.
 

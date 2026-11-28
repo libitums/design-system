@@ -154,7 +154,9 @@ Action이 None인 Toast는 누를 수 없으므로 Pressed·Focused를 정의하
 | Icon Badge `brand.primary` ↔ `gray.900` | 4.412:1 | 3:1 |
 | Icon `white` ↔ `brand.primary` | 3.016:1 | 3:1 |
 | Count Label `white` ↔ `brand.strong` | 5.461:1 | 4.5:1 |
-| Count 배경 `brand.strong` ↔ `gray.900` | 2.437:1 (미달) | 3:1 |
+| Count 배경 `brand.strong` ↔ `gray.900` | 2.437:1 (임시 예외) | 3:1 |
+
+임시 예외로 적은 조합의 적용 범위와 기록 방식은 [Accessibility의 임시 시각 예외](../foundations/accessibility.md#임시-시각-예외)를 따릅니다.
 
 Count의 배경은 Toast 면과 3:1에 미달합니다. Count는 5.461:1의 Label로 읽히고, 세우지 못한 소식의 수는 접근성 이름이 함께 전달합니다.
 

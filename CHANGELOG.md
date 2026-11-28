@@ -15,6 +15,7 @@
 
 ### Changed
 
+- 문서만: [Accessibility](./foundations/accessibility.md)에 「임시 시각 예외」 표를 추가했습니다. 제품에 이미 쓰이지만 대비 기준에 미달하고 아직 승인되지 않은 조합 21개를 한곳에 모아, 색을 바꾸거나 시각 예외로 승인하기 전까지만 허용합니다. 검증 결과는 `temporary-exception`으로 기록합니다. 해당 컴포넌트 문서의 대비 표기를 「미달」에서 「임시 예외」로 바꿨습니다. package 산출물 변경 없음.
 - 문서만: 제품 구현에 맞춰 컴포넌트 스펙을 개정했습니다. package 산출물 변경 없음.
   - Button·Interactive Card·Option Selector의 Pressed에 `motion.scale.pressed` 축소를 더했습니다. Button Neutral은 Default 배경이 `gray.900`이고 동작 줄이기에서 `white` `opacity.pressed-shade` 막으로 눌림을 알립니다. [Motion](./foundations/motion.md)의 Scale·컴포넌트 매핑·Reduced motion을 함께 맞췄습니다.
   - Bottom Navigator의 Bar·Cell 치수와 배경을 바꾸고 Action 항목, 5개 배치, Label Badge를 추가했습니다.
